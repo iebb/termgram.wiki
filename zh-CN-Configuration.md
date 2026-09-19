@@ -5,7 +5,7 @@
 ## 加载配置
 
 把 `config.lua` 放在 `settings.conf` 旁，或用 `TERMGRAM_CONFIG` 指定路径。
-重启后生效，可以从[配置示例](https://github.com/iebb/termgram/blob/a208ac515252c33ccd615f343d604bf7dff66ba4/examples/config.lua)开始。配置返回一个 Lua table，
+重启后生效，可以从[配置示例](https://github.com/iebb/termgram/blob/50b5135c9710361b06f0aa6be7be874c9b5008af/examples/config.lua)开始。配置返回一个 Lua table，
 支持 table、字符串、数学和 UTF-8 辅助函数，不提供文件系统、进程或插件接口。
 配置错误会显示提示，并继续使用默认快捷键。
 
@@ -13,6 +13,7 @@
 return {
   chats = { work = -1001234567890 },
   ghost_text = "{send} 发送 · {newline} 换行",
+  nerd_font = false,
   keymap = {
     { context = "conversation", on = { "<C-u>" }, run = "message_up", count = 20 },
     { context = "conversation", on = { "g", "w" }, run = "jump work" },
@@ -23,7 +24,7 @@ return {
 ```
 
 上下文包括 `global`、`chats`、`conversation`、`compose`、`input`（登录与聊天过滤）
-、`overlay` 和 `search`。具体上下文优先于全局绑定。同一上下文中配置相同按键会替换默认绑定；
+、`overlay`、`pins` 和 `search`。具体上下文优先于全局绑定。同一上下文中配置相同按键会替换默认绑定；
 `run = "noop"` 删除绑定。组合键用独立按键列表表示，例如 `{ "g", "w" }`。
 配置会检查前缀冲突。组合键一秒后过期，Escape 可以取消尚未完成的组合键。
 按键表示法沿用 Yazi，例如 `<C-s>`、`<A-x>`、`<S-Enter>`、`<Tab>`、`<Esc>`。
@@ -46,6 +47,9 @@ return {
 `ghost_text = ""` 隐藏提示。应用内偏好单独保存，不会改写 Lua 文件。
 
 按 `g i` 显示当前聊天 ID，可用来配置别名。
+
+终端使用 Nerd Font Mono（v3+）时，可设置 `nerd_font = true`，启用聊天、文件夹、
+归档、置顶和附件图标；默认 `false`。字体选择和回退方法见[外观](zh-CN-Appearance)。
 
 ## 文件路径
 
@@ -93,8 +97,11 @@ Lua 源码限制 64 KiB、VM 内存 8 MiB、约一百万条指令。未知字段
 | `home`、`end`、`left`、`right`、`backspace`、`delete`、`clear`、`delete_word` | 编辑器 |
 | `filter`、`refresh`、`chat_info` | 导航；标题过滤、列表刷新、显示 ID |
 | `folder_previous`、`folder_next` | 聊天列表文件夹 |
+| `pin`、`pin_up`、`pin_down`、`archive` | 聊天列表；官方置顶排序和归档 |
 | `reply`、`reply_target`、`open_link`、`next_action`、`previous_action`、`reveal` | 会话操作 |
 | `chat_color`、`folder_color` | 外观选择器 |
+| `pin`、`pins` | 会话；确认置顶/取消置顶，打开置顶列表 |
+| `pins_more`、`pins_previous`、`unpin_all` | 置顶消息浮层（`pins` 上下文） |
 | `search` | 打开本地搜索 |
 | `search_scope`、`search_query`、`search_more`、`search_previous` | 搜索浮层 |
 | `jump ALIAS` | 打开配置的稳定聊天 ID，返回导航状态 |
@@ -103,4 +110,4 @@ Lua 源码限制 64 KiB、VM 内存 8 MiB、约一百万条指令。未知字段
 默认按键见[快捷键](zh-CN-Keybindings)，`colors` 表及应用内覆盖优先级见[外观](zh-CN-Appearance)。
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/a208ac515252c33ccd615f343d604bf7dff66ba4/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/50b5135c9710361b06f0aa6be7be874c9b5008af/docs/wiki)

@@ -21,6 +21,9 @@ pane or overlay, so ordinary letters in an editor remain text.
 | Chats | Ctrl-F | Open local regex search |
 | Chats | [ / ] | Previous / next Telegram folder |
 | Chats | c / C | Chat / folder color picker |
+| Chats | p | Pin/unpin in the current folder |
+| Chats | Ctrl-K / Ctrl-J | Move a pinned chat up/down |
+| Chats | e | Archive / restore selected chat |
 | Conversation | j/k or ]/[ | Select next/previous message |
 | Conversation | 20k | Move up 20 messages; fetch older pages if needed |
 | Conversation | Up/Down | Scroll rendered rows |
@@ -34,6 +37,11 @@ pane or overlay, so ordinary letters in an editor remain text.
 | Conversation | l | Open the selected or first supported link |
 | Conversation | O | Reveal attachment in the system file manager |
 | Conversation | / / c | Local regex search / chat color |
+| Conversation | p / P | Pin/unpin selected message / browse pins |
+| Pinned messages | Enter / Esc | Open selected message / close |
+| Pinned messages | Ctrl-N / Ctrl-P | Next / previous page |
+| Pinned messages | p / U | Confirm unpin / unpin all |
+| Pinned messages | Ctrl-R | Refresh pins |
 | Navigation | Tab or Shift-Tab | Switch between chat list and conversation |
 | Conversation | Esc or Left | Focus/return to the chat list |
 | Navigation | g i / Ctrl-R | Show chat and folder IDs / refresh lists |
@@ -64,4 +72,4 @@ digit keys in navigation are counts, and the old account-number hints are gone.
 There is no separate hardcoded keyboard fallback after Lua resolution.
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/a208ac515252c33ccd615f343d604bf7dff66ba4/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/50b5135c9710361b06f0aa6be7be874c9b5008af/docs/wiki)

@@ -2,7 +2,7 @@
 
 **English**
 
-- [Chat and folder colors](en-Appearance)
+- [Appearance](en-Appearance)
 - [Attachments and file previews](en-Attachments)
 - [Lua configuration](en-Configuration)
 - [Development and architecture](en-Development)
@@ -10,6 +10,7 @@
 - [Get started](en-Getting-Started)
 - [Termgram guide](en-Home)
 - [Keybindings](en-Keybindings)
+- [Pinned chats and messages](en-Pins)
 - [Search cached messages](en-Search)
 - [Cache and synchronization](en-Synchronization)
 - [Terminal integration](en-Terminal)
@@ -18,7 +19,7 @@
 
 **简体中文**
 
-- [聊天和文件夹颜色](zh-CN-Appearance)
+- [外观](zh-CN-Appearance)
 - [附件与文件预览](zh-CN-Attachments)
 - [Lua 配置](zh-CN-Configuration)
 - [开发与架构](zh-CN-Development)
@@ -26,6 +27,7 @@
 - [快速入门](zh-CN-Getting-Started)
 - [Termgram 使用指南](zh-CN-Home)
 - [快捷键](zh-CN-Keybindings)
+- [聊天与消息置顶](zh-CN-Pins)
 - [搜索本地缓存消息](zh-CN-Search)
 - [缓存与同步](zh-CN-Synchronization)
 - [终端集成](zh-CN-Terminal)

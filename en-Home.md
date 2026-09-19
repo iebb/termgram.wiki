@@ -13,6 +13,7 @@ time. Cached messages are available while it reconnects.
 | Remap keys, jump to a saved chat, change ghost text | [Lua configuration](en-Configuration) |
 | Read, reply, send files, and switch accounts | [Daily workflows](en-UX) |
 | Navigate Telegram folders | [Folders](en-Folders) |
+| Pin chats or messages, browse pins | [Pins](en-Pins) |
 | Find text in cached messages | [Local regex search](en-Search) |
 | Color a chat or folder | [Appearance](en-Appearance) |
 | Preview or reveal a file | [Attachments](en-Attachments) |
@@ -34,4 +35,4 @@ Folders are created and edited in an official client. Supported messages, links
 and bot buttons are described in [daily workflows](en-UX).
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/a208ac515252c33ccd615f343d604bf7dff66ba4/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/50b5135c9710361b06f0aa6be7be874c9b5008af/docs/wiki)

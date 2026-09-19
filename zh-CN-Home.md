@@ -12,6 +12,7 @@ Termgram 使用 Telegram 的 MTProto 用户 API，访问已有私聊和群组。
 | 改键、配置群聊直达、修改输入提示 | [Lua 配置](zh-CN-Configuration) |
 | 阅读、回复、发文件、切换账号 | [日常操作](zh-CN-UX) |
 | 切换 Telegram 文件夹 | [文件夹](zh-CN-Folders) |
+| 置顶聊天或消息、浏览置顶 | [置顶](zh-CN-Pins) |
 | 搜索本地缓存消息 | [本地正则搜索](zh-CN-Search) |
 | 设置聊天和文件夹颜色 | [外观](zh-CN-Appearance) |
 | 预览文件、在文件管理器中定位 | [附件](zh-CN-Attachments) |
@@ -29,4 +30,4 @@ Termgram 使用 Telegram 的 MTProto 用户 API，访问已有私聊和群组。
 支持的链接和机器人按钮见[日常操作](zh-CN-UX)。
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/a208ac515252c33ccd615f343d604bf7dff66ba4/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/50b5135c9710361b06f0aa6be7be874c9b5008af/docs/wiki)

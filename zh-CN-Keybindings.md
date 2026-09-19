@@ -20,6 +20,9 @@
 | 聊天列表 | Ctrl-F | 打开本地正则搜索 |
 | 聊天列表 | [ / ] | 上一个/下一个 Telegram 文件夹 |
 | 聊天列表 | c / C | 聊天/文件夹颜色选择器 |
+| 聊天列表 | p | 在当前文件夹中置顶/取消置顶 |
+| 聊天列表 | Ctrl-K / Ctrl-J | 上移/下移置顶聊天 |
+| 聊天列表 | e | 归档/恢复所选聊天 |
 | 会话 | j/k 或 ]/[ | 选择下一条/上一条消息 |
 | 会话 | 20k | 向上跳 20 条，必要时加载更早的分页 |
 | 会话 | Up/Down | 按显示行滚动 |
@@ -33,6 +36,11 @@
 | 会话 | l | 打开选中或首个支持的链接 |
 | 会话 | O | 在系统文件管理器中定位附件 |
 | 会话 | / / c | 本地正则搜索 / 聊天颜色 |
+| 会话 | p / P | 置顶/取消置顶所选消息；打开置顶列表 |
+| 置顶消息 | Enter / Esc | 打开所选消息/关闭 |
+| 置顶消息 | Ctrl-N / Ctrl-P | 下一页/上一页 |
+| 置顶消息 | p / U | 确认取消置顶/取消全部置顶 |
+| 置顶消息 | Ctrl-R | 刷新置顶 |
 | 导航 | Tab 或 Shift-Tab | 切换列表与会话焦点 |
 | 会话 | Esc 或 Left | 焦点移到聊天列表，窄屏返回列表 |
 | 导航 | g i / Ctrl-R | 显示聊天和文件夹 ID / 刷新列表 |
@@ -62,4 +70,4 @@
 Lua 解析之后不再有另一套硬编码按键兜底。
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/a208ac515252c33ccd615f343d604bf7dff66ba4/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/50b5135c9710361b06f0aa6be7be874c9b5008af/docs/wiki)

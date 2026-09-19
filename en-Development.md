@@ -2,7 +2,7 @@
 
 [简体中文](zh-CN-Development) · [Guide](en-Home)
 
-Follow [AGENTS.md](https://github.com/iebb/termgram/blob/a208ac515252c33ccd615f343d604bf7dff66ba4/AGENTS.md). Start from a described problem, inspect
+Follow [AGENTS.md](https://github.com/iebb/termgram/blob/50b5135c9710361b06f0aa6be7be874c9b5008af/AGENTS.md). Start from a described problem, inspect
 upstream behavior and callers, implement, then validate. Local plans and
 investigation output belong in ignored `dev-notes/`; user documentation belongs
 here in both languages. Use descriptive feature branches and atomic buildable
@@ -123,7 +123,7 @@ update correctness can no longer be kept narrow.
 Update all Yazi Git revisions together. Prefer released dependencies or immutable
 Git revisions; never depend on sibling local checkouts. For copied code retain
 licenses and document the repository, revision, source path and adaptations in
-[vendor/README.md](https://github.com/iebb/termgram/blob/a208ac515252c33ccd615f343d604bf7dff66ba4/vendor/README.md). Remove superseded infrastructure
+[vendor/README.md](https://github.com/iebb/termgram/blob/50b5135c9710361b06f0aa6be7be874c9b5008af/vendor/README.md). Remove superseded infrastructure
 instead of maintaining two paths indefinitely.
 
 ## UX maintenance
@@ -135,8 +135,8 @@ cached search is not a server query, and a loading badge is not an empty result.
 Color supplements focus markers rather than carrying meaning alone.
 
 Keep English and Simplified Chinese pages together. The small
-[Wiki export workflow](https://github.com/iebb/termgram/blob/a208ac515252c33ccd615f343d604bf7dff66ba4/docs/wiki/README.md) validates page parity and internal links,
+[Wiki export workflow](https://github.com/iebb/termgram/blob/50b5135c9710361b06f0aa6be7be874c9b5008af/docs/wiki/README.md) validates page parity and internal links,
 then maps this directory to GitHub Wiki filenames without a documentation framework.
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/a208ac515252c33ccd615f343d604bf7dff66ba4/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/50b5135c9710361b06f0aa6be7be874c9b5008af/docs/wiki)

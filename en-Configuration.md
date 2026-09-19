@@ -5,7 +5,7 @@
 ## Load configuration
 
 Place `config.lua` beside Termgram's `settings.conf`, or set `TERMGRAM_CONFIG` to
-an explicit file path. Restart to load changes. Start with [the example](https://github.com/iebb/termgram/blob/a208ac515252c33ccd615f343d604bf7dff66ba4/examples/config.lua).
+an explicit file path. Restart to load changes. Start with [the example](https://github.com/iebb/termgram/blob/50b5135c9710361b06f0aa6be7be874c9b5008af/examples/config.lua).
 The file returns a Lua table; tables, strings, mathematics and UTF-8 helpers are
 available. Filesystem, process and plugin APIs are deliberately outside this
 configuration interface. Invalid files show an error and retain default bindings.
@@ -14,6 +14,7 @@ configuration interface. Invalid files show an error and retain default bindings
 return {
   chats = { work = -1001234567890 },
   ghost_text = "{send} to send · {newline} for a new line",
+  nerd_font = false,
   keymap = {
     { context = "conversation", on = { "<C-u>" }, run = "message_up", count = 20 },
     { context = "conversation", on = { "g", "w" }, run = "jump work" },
@@ -24,7 +25,7 @@ return {
 ```
 
 Contexts are `global`, `chats`, `conversation`, `compose`, `input` (login and chat
-filter), `overlay`, and `search`. A context takes precedence over global bindings. Rebinding
+filter), `overlay`, `pins`, and `search`. A context takes precedence over global bindings. Rebinding
 an existing key replaces that binding. Use `run = "noop"` to remove a binding.
 A chord is a list of individual keys, such as `{ "g", "w" }`; ambiguous prefixes
 are rejected. Chords expire after one second; Escape cancels a pending chord.
@@ -53,6 +54,10 @@ bindings. Set `ghost_text = ""` to hide them. Managed in-app preferences remain
 in their own file; Termgram does not rewrite your Lua configuration.
 
 Press `g i` to show the current chat ID for an alias.
+
+Set `nerd_font = true` when your terminal uses a Nerd Font Mono (v3+). It enables
+chat, folder, archive, pin and attachment icons; `false` is the default. See
+[Appearance](en-Appearance) for font selection and fallback behavior.
 
 ## File locations
 
@@ -107,8 +112,11 @@ binding can become visible again.
 | `home`, `end`, `left`, `right`, `backspace`, `delete`, `clear`, `delete_word` | Editors |
 | `filter`, `refresh`, `chat_info` | Navigation; title filter, lists refresh, IDs |
 | `folder_previous`, `folder_next` | Chat list folders |
+| `pin`, `pin_up`, `pin_down`, `archive` | Chat list; native folder pins and archive |
 | `reply`, `reply_target`, `open_link`, `next_action`, `previous_action`, `reveal` | Conversation actions |
 | `chat_color`, `folder_color` | Appearance pickers |
+| `pin`, `pins` | Conversation; confirm pin/unpin, browse all pins |
+| `pins_more`, `pins_previous`, `unpin_all` | Pinned-message overlay (`pins` context) |
 | `search` | Open local search |
 | `search_scope`, `search_query`, `search_more`, `search_previous` | Search overlay |
 | `jump ALIAS` | Open the configured stable chat ID; returns to navigation |
@@ -118,4 +126,4 @@ Use [Keybindings](en-Keybindings) for defaults and [Appearance](en-Appearance)
 for the `colors` table and the precedence of in-app overrides.
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/a208ac515252c33ccd615f343d604bf7dff66ba4/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/50b5135c9710361b06f0aa6be7be874c9b5008af/docs/wiki)

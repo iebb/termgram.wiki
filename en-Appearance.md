@@ -1,4 +1,4 @@
-# Chat and folder colors
+# Appearance
 
 [简体中文](zh-CN-Appearance) · [Guide](en-Home)
 
@@ -35,5 +35,29 @@ does not mix or delete them. Writes reuse the atomic settings writer. A malforme
 preferences file is reported and is not silently replaced. Your Lua configuration
 and the server's folder colors are never rewritten by this picker.
 
+## Nerd Font icons
+
+Nerd Font support is opt-in. Install a [Nerd Font](https://www.nerdfonts.com/font-downloads)
+and select its **Nerd Font Mono** variant in the terminal profile, then add this
+to `config.lua` and restart Termgram:
+
+```lua
+return {
+  nerd_font = true,
+}
+```
+
+Use a v3+ font. Icons identify chat types, folders, Archive, pins and attachments;
+text labels, key hints and terminal colors remain visible. The Mono variant keeps
+icons within terminal cells. With SSH or tmux, configure the font on the terminal
+that displays the session. Termgram uses the terminal's selected font and does
+not install fonts or change terminal preferences.
+
+The default `nerd_font = false` retains the ordinary text presentation and `^`
+pin marker. Turn the option off if glyphs appear as boxes or overlap adjacent text.
+Configuration errors are reported through the existing Lua configuration loader.
+
+Font reference: [Nerd Fonts font variants](https://github.com/ryanoasis/nerd-fonts/wiki/FAQ-and-Troubleshooting).
+
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/a208ac515252c33ccd615f343d604bf7dff66ba4/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/50b5135c9710361b06f0aa6be7be874c9b5008af/docs/wiki)
