@@ -1,0 +1,106 @@
+# Lua 配置
+
+[English](en-Configuration) · [指南首页](zh-CN-Home)
+
+## 加载配置
+
+把 `config.lua` 放在 `settings.conf` 旁，或用 `TERMGRAM_CONFIG` 指定路径。
+重启后生效，可以从[配置示例](https://github.com/iebb/termgram/blob/a208ac515252c33ccd615f343d604bf7dff66ba4/examples/config.lua)开始。配置返回一个 Lua table，
+支持 table、字符串、数学和 UTF-8 辅助函数，不提供文件系统、进程或插件接口。
+配置错误会显示提示，并继续使用默认快捷键。
+
+```lua
+return {
+  chats = { work = -1001234567890 },
+  ghost_text = "{send} 发送 · {newline} 换行",
+  keymap = {
+    { context = "conversation", on = { "<C-u>" }, run = "message_up", count = 20 },
+    { context = "conversation", on = { "g", "w" }, run = "jump work" },
+    { context = "compose", on = { "<Enter>" }, run = "newline" },
+    { context = "compose", on = { "<C-s>" }, run = "send" },
+  },
+}
+```
+
+上下文包括 `global`、`chats`、`conversation`、`compose`、`input`（登录与聊天过滤）
+、`overlay` 和 `search`。具体上下文优先于全局绑定。同一上下文中配置相同按键会替换默认绑定；
+`run = "noop"` 删除绑定。组合键用独立按键列表表示，例如 `{ "g", "w" }`。
+配置会检查前缀冲突。组合键一秒后过期，Escape 可以取消尚未完成的组合键。
+按键表示法沿用 Yazi，例如 `<C-s>`、`<A-x>`、`<S-Enter>`、`<Tab>`、`<Esc>`。
+
+聊天别名使用稳定的 Telegram 数字 ID，超级群为 `-100…` 格式；目标需要已经出现在
+本地聊天列表中。绑定可选填 `desc` 作为帮助页说明。帮助页读取当前生效的绑定，
+使用方向键滚动。
+
+默认 `j/k` 在聊天之间或实际消息之间移动，`20k` 向上移动 20 条消息，必要时继续
+加载更早的历史。`G` 或 End 回到最新消息；`gg` 或 Home 到当前已加载窗口的最早消息。
+方向键按显示行滚动，PageUp/PageDown 每次滚动十行。`i` 输入，`R` 回复，`r` 跳转到
+回复目标，`/` 在聊天列表中过滤，Tab 切换面板，`s` 设置，`a` 账号，`?` 帮助。
+输入框内的普通文字不会触发导航组合键或数字前缀。
+
+给 `message_up` 配置 `count = 20`，即可用一个快捷键向上跳 20 条。`count` 默认 1，
+范围 1–9999，支持 `up`、`down`、`message_up`、`message_down`、`page_up`、`page_down`。
+输入的数字前缀会乘以配置值，最终限制在 9999；其他动作不接受数量参数。
+
+输入框占位提示中的 `{send}`、`{newline}`、`{cancel}` 会替换为实际快捷键。
+`ghost_text = ""` 隐藏提示。应用内偏好单独保存，不会改写 Lua 文件。
+
+按 `g i` 显示当前聊天 ID，可用来配置别名。
+
+## 文件路径
+
+`config.lua`、`settings.conf`、`appearance.json` 位于配置目录；会话、消息库和媒体位于
+数据目录。默认值如下：
+
+| 系统 | 配置目录 | 数据目录 |
+| --- | --- | --- |
+| Linux | `$XDG_CONFIG_HOME/termgram` 或 `~/.config/termgram` | `$XDG_DATA_HOME/termgram` 或 `~/.local/share/termgram` |
+| macOS | `~/Library/Application Support/dev.termgram.Termgram` | 相同 |
+| Windows | `%APPDATA%/termgram/Termgram/config` | `%LOCALAPPDATA%/termgram/Termgram/data` |
+
+账号 1 使用 `termgram.session`，其他槽位使用它旁边的
+`accounts/<session filename>.account-N`，各自追加 `.cache.sqlite3` 数据库与 `.media`
+目录。会话文件包含账号凭据，消息缓存与媒体是本地明文。清理方法见[缓存与同步](zh-CN-Synchronization)。
+
+| 环境变量 | 用途 |
+| --- | --- |
+| `TELEGRAM_API_ID`、`TELEGRAM_API_HASH` | 源码构建的应用凭据；环境或 `.env` 优先于内置值 |
+| `TERMGRAM_SESSION` | 指定账号 1 会话路径，其他槽位据此派生 |
+| `TERMGRAM_CONFIG` | 指定 Lua 文件，在启动前的 shell 中设置 |
+| `TERMGRAM_TMUX_PASSTHROUGH=1` | 启用终端透传设置，见[终端](zh-CN-Terminal) |
+
+Lua 在凭据 `.env` 之前加载，因此 `TERMGRAM_CONFIG` 必须已存在于进程环境。
+旧的 `TUIGRAM_SESSION` 和已有 TUIGram 默认会话仍被识别，以保留登录状态。
+更改会话路径不会移动设置或颜色文件。
+
+Lua 源码限制 64 KiB、VM 内存 8 MiB、约一百万条指令。未知字段、动作、别名和同上下文
+前缀冲突会报错；整个无效配置回退为默认值。不提供任意插件 API 或热重载。
+
+## 动作表
+
+把动作放在合适的上下文。自定义 `global` 绑定作为后备，具体上下文的绑定或组合键前缀
+优先。`desc` 自定义帮助文字；`noop` 删除当前上下文的绑定后，已有全局绑定可能重新生效。
+
+| 动作 | 常用上下文与行为 |
+| --- | --- |
+| `quit`、`redraw`、`next_account`、`add_account` | 全局退出、重绘、账号控制 |
+| `help`、`settings`、`accounts` | 导航；打开或切换浮层 |
+| `open`、`cancel`、`focus` | 按上下文激活、关闭、切换面板或二维码 |
+| `up`、`down`、`page_up`、`page_down` | 列表选择、显示行滚动或搜索选择，支持 `count` |
+| `message_up`、`message_down` | 会话消息光标，支持 `count` |
+| `oldest`、`latest` | 首末聊天，或已加载历史起点/最新会话 |
+| `compose`、`send`、`newline` | 会话与输入框 |
+| `home`、`end`、`left`、`right`、`backspace`、`delete`、`clear`、`delete_word` | 编辑器 |
+| `filter`、`refresh`、`chat_info` | 导航；标题过滤、列表刷新、显示 ID |
+| `folder_previous`、`folder_next` | 聊天列表文件夹 |
+| `reply`、`reply_target`、`open_link`、`next_action`、`previous_action`、`reveal` | 会话操作 |
+| `chat_color`、`folder_color` | 外观选择器 |
+| `search` | 打开本地搜索 |
+| `search_scope`、`search_query`、`search_more`、`search_previous` | 搜索浮层 |
+| `jump ALIAS` | 打开配置的稳定聊天 ID，返回导航状态 |
+| `noop` | 移除指定上下文中的绑定 |
+
+默认按键见[快捷键](zh-CN-Keybindings)，`colors` 表及应用内覆盖优先级见[外观](zh-CN-Appearance)。
+
+---
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/a208ac515252c33ccd615f343d604bf7dff66ba4/docs/wiki)
