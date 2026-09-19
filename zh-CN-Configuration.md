@@ -5,7 +5,7 @@
 ## 加载配置
 
 把 `config.lua` 放在 `settings.conf` 旁，或用 `TERMGRAM_CONFIG` 指定路径。
-重启后生效，可以从[配置示例](https://github.com/iebb/termgram/blob/50b5135c9710361b06f0aa6be7be874c9b5008af/examples/config.lua)开始。配置返回一个 Lua table，
+重启后生效，可以从[配置示例](https://github.com/iebb/termgram/blob/78baaeca047db1a41d7964b855c51055f9b1fd6a/examples/config.lua)开始。配置返回一个 Lua table，
 支持 table、字符串、数学和 UTF-8 辅助函数，不提供文件系统、进程或插件接口。
 配置错误会显示提示，并继续使用默认快捷键。
 
@@ -110,4 +110,4 @@ Lua 源码限制 64 KiB、VM 内存 8 MiB、约一百万条指令。未知字段
 默认按键见[快捷键](zh-CN-Keybindings)，`colors` 表及应用内覆盖优先级见[外观](zh-CN-Appearance)。
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/50b5135c9710361b06f0aa6be7be874c9b5008af/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/78baaeca047db1a41d7964b855c51055f9b1fd6a/docs/wiki)

@@ -2,7 +2,7 @@
 
 [简体中文](zh-CN-Development) · [Guide](en-Home)
 
-Follow [AGENTS.md](https://github.com/iebb/termgram/blob/50b5135c9710361b06f0aa6be7be874c9b5008af/AGENTS.md). Start from a described problem, inspect
+Follow [AGENTS.md](https://github.com/iebb/termgram/blob/78baaeca047db1a41d7964b855c51055f9b1fd6a/AGENTS.md). Start from a described problem, inspect
 upstream behavior and callers, implement, then validate. Local plans and
 investigation output belong in ignored `dev-notes/`; user documentation belongs
 here in both languages. Use descriptive feature branches and atomic buildable
@@ -31,7 +31,12 @@ No TDD requirement or new general test framework is imposed. Do not duplicate
 upstream parser/database tests. Formatting and linting apply to the root
 workspace, preserving vendored upstream source conventions.
 
-CI runs the same checks plus six native release builds. See [Updates](en-Updates)
+CI runs the same checks and installs each release with `cargo install --git`
+from the checked-out Git revision on six native hosts. It exercises package
+selection, repository-local patches, the lockfile, installation tracking and
+the installed binary's version before packaging that executable. Build artifacts
+are reused in `target/cargo-install`, separate from workspace builds and their
+build-script metadata. See [Updates](en-Updates)
 for versioning and publication. Automated fixtures do not establish real Telegram
 latency parity or verify a desktop file manager's selection behavior. For those,
 use an authorized test account and the target operating system; do not send
@@ -123,7 +128,7 @@ update correctness can no longer be kept narrow.
 Update all Yazi Git revisions together. Prefer released dependencies or immutable
 Git revisions; never depend on sibling local checkouts. For copied code retain
 licenses and document the repository, revision, source path and adaptations in
-[vendor/README.md](https://github.com/iebb/termgram/blob/50b5135c9710361b06f0aa6be7be874c9b5008af/vendor/README.md). Remove superseded infrastructure
+[vendor/README.md](https://github.com/iebb/termgram/blob/78baaeca047db1a41d7964b855c51055f9b1fd6a/vendor/README.md). Remove superseded infrastructure
 instead of maintaining two paths indefinitely.
 
 ## UX maintenance
@@ -135,8 +140,8 @@ cached search is not a server query, and a loading badge is not an empty result.
 Color supplements focus markers rather than carrying meaning alone.
 
 Keep English and Simplified Chinese pages together. The small
-[Wiki export workflow](https://github.com/iebb/termgram/blob/50b5135c9710361b06f0aa6be7be874c9b5008af/docs/wiki/README.md) validates page parity and internal links,
+[Wiki export workflow](https://github.com/iebb/termgram/blob/78baaeca047db1a41d7964b855c51055f9b1fd6a/docs/wiki/README.md) validates page parity and internal links,
 then maps this directory to GitHub Wiki filenames without a documentation framework.
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/50b5135c9710361b06f0aa6be7be874c9b5008af/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/78baaeca047db1a41d7964b855c51055f9b1fd6a/docs/wiki)

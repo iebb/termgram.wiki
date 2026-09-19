@@ -2,7 +2,7 @@
 
 [English](en-Development) · [指南首页](zh-CN-Home)
 
-遵循 [AGENTS.md](https://github.com/iebb/termgram/blob/50b5135c9710361b06f0aa6be7be874c9b5008af/AGENTS.md)：先理解问题、上游实现及调用方，决定设计、完成实现后
+遵循 [AGENTS.md](https://github.com/iebb/termgram/blob/78baaeca047db1a41d7964b855c51055f9b1fd6a/AGENTS.md)：先理解问题、上游实现及调用方，决定设计、完成实现后
 再验证。本地计划与调查输出放在忽略的 `dev-notes/`，用户文档在这里同步维护两种语言。
 使用描述性功能分支与可构建的原子 Conventional Commits；功能拆分为独立 PR，有依赖时明确基底分支。
 
@@ -24,7 +24,10 @@ python3 scripts/export-wiki.py --check
 不要求 TDD，不引入通用测试框架，不重复上游解析器或数据库测试。
 格式与 lint 面向根工作区，保留 vendored 上游代码原有风格。
 
-CI 还运行六个平台的原生发行构建，版本与发布见[更新](zh-CN-Updates)。自动化数据不能证明
+CI 在六个平台上通过 `cargo install --git` 安装检出的 Git 提交，验证包选择、仓库内依赖
+补丁、锁文件、Cargo 安装记录和已安装程序的版本，再打包该可执行文件；通过 Cargo
+目录 `target/cargo-install` 复用产物，与工作区构建及其 build-script 元数据分开。
+版本与发布见[更新](zh-CN-Updates)。自动化数据不能证明
 与 Telegram 的真实延迟一致，也不能代替目标平台文件管理器的人工验证。
 这些验证需要获准的测试账号与对应系统，不应默认给其他人发消息来测试。
 
@@ -96,7 +99,7 @@ Grammers 集成。本次保留 Grammers，把所需修改限制在有说明的 S
 
 升级时统一更新所有 Yazi Git revision。优先发行依赖或不可变 Git revision，不能依赖
 机器旁边的本地 checkout。复制源码必须保留许可证，并在
-[vendor/README.md](https://github.com/iebb/termgram/blob/50b5135c9710361b06f0aa6be7be874c9b5008af/vendor/README.md) 记录仓库、版本、原路径与修改。
+[vendor/README.md](https://github.com/iebb/termgram/blob/78baaeca047db1a41d7964b855c51055f9b1fd6a/vendor/README.md) 记录仓库、版本、原路径与修改。
 替换后删除废弃基础设施，避免长期维护两条路径。
 
 ## UX 维护
@@ -105,8 +108,8 @@ Grammers 集成。本次保留 Grammers，把所需修改限制在有说明的 S
 切换视图保留草稿与阅读位置。明确范围：加载窗口不是全量历史，缓存搜索不是服务器搜索，
 加载中不等于没有结果。颜色辅助焦点标记，不单独承担状态含义。
 
-英文与简体中文一起更新。[Wiki 导出流程](https://github.com/iebb/termgram/blob/50b5135c9710361b06f0aa6be7be874c9b5008af/docs/wiki/README.md) 校验页面对应关系和内部链接，
+英文与简体中文一起更新。[Wiki 导出流程](https://github.com/iebb/termgram/blob/78baaeca047db1a41d7964b855c51055f9b1fd6a/docs/wiki/README.md) 校验页面对应关系和内部链接，
 再将源目录映射为 GitHub Wiki 文件名，无需引入文档框架。
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/50b5135c9710361b06f0aa6be7be874c9b5008af/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/78baaeca047db1a41d7964b855c51055f9b1fd6a/docs/wiki)

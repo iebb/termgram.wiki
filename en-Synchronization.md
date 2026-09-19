@@ -37,4 +37,4 @@ rules used by the underlying Grammers update engine. No end-to-end latency
 comparison against Telegram Desktop has been measured yet.
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/50b5135c9710361b06f0aa6be7be874c9b5008af/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/78baaeca047db1a41d7964b855c51055f9b1fd6a/docs/wiki)

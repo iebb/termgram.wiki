@@ -5,7 +5,7 @@
 ## Load configuration
 
 Place `config.lua` beside Termgram's `settings.conf`, or set `TERMGRAM_CONFIG` to
-an explicit file path. Restart to load changes. Start with [the example](https://github.com/iebb/termgram/blob/50b5135c9710361b06f0aa6be7be874c9b5008af/examples/config.lua).
+an explicit file path. Restart to load changes. Start with [the example](https://github.com/iebb/termgram/blob/78baaeca047db1a41d7964b855c51055f9b1fd6a/examples/config.lua).
 The file returns a Lua table; tables, strings, mathematics and UTF-8 helpers are
 available. Filesystem, process and plugin APIs are deliberately outside this
 configuration interface. Invalid files show an error and retain default bindings.
@@ -126,4 +126,4 @@ Use [Keybindings](en-Keybindings) for defaults and [Appearance](en-Appearance)
 for the `colors` table and the precedence of in-app overrides.
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/50b5135c9710361b06f0aa6be7be874c9b5008af/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/78baaeca047db1a41d7964b855c51055f9b1fd6a/docs/wiki)

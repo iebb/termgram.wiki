@@ -53,4 +53,4 @@ F2 轮换已有槽位，F3 添加槽位，最多八个。只有当前账号运�
 会话、消息、媒体、颜色覆盖按账号隔离；切换会清空前一个账号的内存草稿和搜索状态。
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/50b5135c9710361b06f0aa6be7be874c9b5008af/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/78baaeca047db1a41d7964b855c51055f9b1fd6a/docs/wiki)

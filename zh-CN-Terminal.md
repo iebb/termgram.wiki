@@ -34,7 +34,7 @@ TERMGRAM_TMUX_PASSTHROUGH=1 tg
 读取该选项时，Telegram 凭据 `.env` 尚未加载。
 
 正常退出、初始化失败和 panic hook 都会恢复终端模式。文本与图形清理由单一所有者协调。
-上游版本、许可证与局部修改记录在 [vendor 说明](https://github.com/iebb/termgram/blob/50b5135c9710361b06f0aa6be7be874c9b5008af/vendor/README.md)。
+上游版本、许可证与局部修改记录在 [vendor 说明](https://github.com/iebb/termgram/blob/78baaeca047db1a41d7964b855c51055f9b1fd6a/vendor/README.md)。
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/50b5135c9710361b06f0aa6be7be874c9b5008af/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/78baaeca047db1a41d7964b855c51055f9b1fd6a/docs/wiki)
