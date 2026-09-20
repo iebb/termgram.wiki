@@ -5,7 +5,7 @@
 ## 加载配置
 
 把 `config.lua` 放在 `settings.conf` 旁，或用 `TERMGRAM_CONFIG` 指定路径。
-重启后生效，可以从[配置示例](https://github.com/iebb/termgram/blob/78baaeca047db1a41d7964b855c51055f9b1fd6a/examples/config.lua)开始。配置返回一个 Lua table，
+重启后生效，可以从[配置示例](https://github.com/iebb/termgram/blob/ba2a22bcdcdcecb5c7c3a6a1924d747ae7166e1c/examples/config.lua)开始。配置返回一个 Lua table，
 支持 table、字符串、数学和 UTF-8 辅助函数，不提供文件系统、进程或插件接口。
 配置错误会显示提示，并继续使用默认快捷键。
 
@@ -24,7 +24,7 @@ return {
 ```
 
 上下文包括 `global`、`chats`、`conversation`、`compose`、`input`（登录与聊天过滤）
-、`overlay`、`pins` 和 `search`。具体上下文优先于全局绑定。同一上下文中配置相同按键会替换默认绑定；
+、`overlay`、`preview`、`pins` 和 `search`。具体上下文优先于全局绑定。同一上下文中配置相同按键会替换默认绑定；
 `run = "noop"` 删除绑定。组合键用独立按键列表表示，例如 `{ "g", "w" }`。
 配置会检查前缀冲突。组合键一秒后过期，Escape 可以取消尚未完成的组合键。
 按键表示法沿用 Yazi，例如 `<C-s>`、`<A-x>`、`<S-Enter>`、`<Tab>`、`<Esc>`。
@@ -51,9 +51,65 @@ return {
 终端使用 Nerd Font Mono（v3+）时，可设置 `nerd_font = true`，启用聊天、文件夹、
 归档、置顶和附件图标；默认 `false`。字体选择和回退方法见[外观](zh-CN-Appearance)。
 
+## 底部状态栏
+
+单行底栏替代原来的应用顶栏。可以配置左右组件及顺序；省略的字段保留以下默认值：
+
+```lua
+statusline = {
+  enabled = true,
+  left = { "mode", "app", "account", "context" },
+  right = { "connection", "latency", "dc", "position" },
+},
+```
+
+| 组件 | 含义 |
+| --- | --- |
+| `mode` | CHATS、NORMAL、SELECT、INSERT 或当前浮层模式 |
+| `app` | Termgram |
+| `account` | 本地账号槽位与 Telegram 显示名称 |
+| `context` | 当前选择/帮助的实际快捷键，或可用更新 |
+| `connection` | 正在连接、在线、重连或离线 |
+| `latency` | 主连接最近一次成功 Ping 的毫秒数 |
+| `dc` | 已认证会话的主数据中心 ID |
+| `position` | 最新位置、距底部的显示行数，或阅读历史时的新消息数 |
+
+每个组件在左右两侧合计只能出现一次，未知或重复组件会导致配置报错。空列表可以清空
+一侧。窄窗口先隐藏次要组件，优先保留模式与当前操作；每侧的剩余组件维持原有顺序。
+`enabled = false` 隐藏底栏，错误仍会在上方可读地显示。
+
+延迟是可选诊断：在现有 Telegram 连接上每 60 秒最多发起一次 Ping，超时为 5 秒。
+五秒未完成即显示不可用；旧探测结束前不追加探测，避免断网时积累请求。
+结果包含 SDK 排队与重试时间，**不是消息到达延迟**。绘制过程中不发网络请求。
+从两侧移除 `latency` 或关闭底栏，会停止这些额外请求。破折号表示尚不可用；断线会使
+测量失效，超过 90 秒的样本不再显示，切换账号清空观测。DC 是会话的主数据中心，
+不代表全部媒体传输服务器，也不根据地理位置猜测。
+
+## 侧栏
+
+```lua
+sidebar = { width = 30, time_color = "cyan", unread_color = "yellow" },
+```
+
+宽度接受 24–60 个终端列，必要时收窄，给会话保留至少 48 列。低于 80 列时一次显示
+一个面板。颜色使用[终端命名调色板](zh-CN-Appearance)。标题保留聊天单独配置的颜色；
+时间与未读数各自占固定列，超过 999 显示 `999+`，不会撑宽列。
+
+F4 在导航和输入时切换侧栏。宽窗口保留输入状态；窄窗口返回聊天列表并保留草稿。
+Tab/Shift-Tab 或返回 Chats 也会展开侧栏。终端支持重复事件时，按住 F4 不会反复切换。
+这里采用单次按键切换，不依赖按键释放事件。可以重新绑定：
+
+```lua
+{ context = "global", on = { "<A-b>" }, run = "toggle_sidebar" },
+```
+
+切换不会丢失会话、选择和消息。尚未打开聊天时保留列表；可见性是本地 UI 状态，
+不会改变 Telegram 文件夹。
+
 ## 文件路径
 
-`config.lua`、`settings.conf`、`appearance.json` 位于配置目录；会话、消息库和媒体位于
+`config.lua`、`settings.conf`、`appearance.json`、`navigation.json` 位于配置目录；
+`navigation.json` 按 Telegram 账号 ID 记录上次聊天，不保存草稿文字。会话、消息库和媒体位于
 数据目录。默认值如下：
 
 | 系统 | 配置目录 | 数据目录 |
@@ -90,10 +146,12 @@ Lua 源码限制 64 KiB、VM 内存 8 MiB、约一百万条指令。未知字段
 | `quit`、`redraw`、`next_account`、`add_account` | 全局退出、重绘、账号控制 |
 | `help`、`settings`、`accounts` | 导航；打开或切换浮层 |
 | `open`、`cancel`、`focus` | 按上下文激活、关闭、切换面板或二维码 |
+| `toggle_sidebar` | 在导航或输入时展开/收起侧栏 |
 | `up`、`down`、`page_up`、`page_down` | 列表选择、显示行滚动或搜索选择，支持 `count` |
 | `message_up`、`message_down` | 会话消息光标，支持 `count` |
 | `oldest`、`latest` | 首末聊天，或已加载历史起点/最新会话 |
-| `compose`、`send`、`newline` | 会话与输入框 |
+| `compose`、`send`、`newline` | 进入草稿或回复会话中明确选中的消息 / 发送 / 换行 |
+| `preview` | 展开所选图片或贴纸；大图通过 `preview` 上下文配置按键 |
 | `home`、`end`、`left`、`right`、`backspace`、`delete`、`clear`、`delete_word` | 编辑器 |
 | `filter`、`refresh`、`chat_info` | 导航；标题过滤、列表刷新、显示 ID |
 | `folder_previous`、`folder_next` | 聊天列表文件夹 |
@@ -110,4 +168,4 @@ Lua 源码限制 64 KiB、VM 内存 8 MiB、约一百万条指令。未知字段
 默认按键见[快捷键](zh-CN-Keybindings)，`colors` 表及应用内覆盖优先级见[外观](zh-CN-Appearance)。
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/78baaeca047db1a41d7964b855c51055f9b1fd6a/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/ba2a22bcdcdcecb5c7c3a6a1924d747ae7166e1c/docs/wiki)

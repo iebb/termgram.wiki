@@ -51,4 +51,4 @@ Windows x64；其他架构使用明确后缀。
 用户手机号、验证码、密码、会话文件不进入 CI。Termgram 是非官方项目，与 Telegram 无隶属关系。
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/78baaeca047db1a41d7964b855c51055f9b1fd6a/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/ba2a22bcdcdcecb5c7c3a6a1924d747ae7166e1c/docs/wiki)

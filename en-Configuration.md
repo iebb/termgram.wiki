@@ -5,7 +5,7 @@
 ## Load configuration
 
 Place `config.lua` beside Termgram's `settings.conf`, or set `TERMGRAM_CONFIG` to
-an explicit file path. Restart to load changes. Start with [the example](https://github.com/iebb/termgram/blob/78baaeca047db1a41d7964b855c51055f9b1fd6a/examples/config.lua).
+an explicit file path. Restart to load changes. Start with [the example](https://github.com/iebb/termgram/blob/ba2a22bcdcdcecb5c7c3a6a1924d747ae7166e1c/examples/config.lua).
 The file returns a Lua table; tables, strings, mathematics and UTF-8 helpers are
 available. Filesystem, process and plugin APIs are deliberately outside this
 configuration interface. Invalid files show an error and retain default bindings.
@@ -25,7 +25,7 @@ return {
 ```
 
 Contexts are `global`, `chats`, `conversation`, `compose`, `input` (login and chat
-filter), `overlay`, `pins`, and `search`. A context takes precedence over global bindings. Rebinding
+filter), `overlay`, `preview`, `pins`, and `search`. A context takes precedence over global bindings. Rebinding
 an existing key replaces that binding. Use `run = "noop"` to remove a binding.
 A chord is a list of individual keys, such as `{ "g", "w" }`; ambiguous prefixes
 are rejected. Chords expire after one second; Escape cancels a pending chord.
@@ -59,9 +59,76 @@ Set `nerd_font = true` when your terminal uses a Nerd Font Mono (v3+). It enable
 chat, folder, archive, pin and attachment icons; `false` is the default. See
 [Appearance](en-Appearance) for font selection and fallback behavior.
 
+## Bottom statusline
+
+The one-row bottom bar replaces the old application header. Configure its ordered
+segments; omitted fields keep these defaults:
+
+```lua
+statusline = {
+  enabled = true,
+  left = { "mode", "app", "account", "context" },
+  right = { "connection", "latency", "dc", "position" },
+},
+```
+
+| Item | Meaning |
+| --- | --- |
+| `mode` | CHATS, NORMAL, SELECT, INSERT or the current overlay mode |
+| `app` | Termgram |
+| `account` | Local account slot and Telegram display name |
+| `context` | Effective selection/help keys or an available update |
+| `connection` | Connecting, online, reconnecting or offline |
+| `latency` | Latest completed primary-connection Ping in milliseconds |
+| `dc` | The authenticated session's home data center ID |
+| `position` | Live edge, rows from the bottom or new arrivals while reading history |
+
+Each item can appear once across both sides. Unknown or duplicate items reject
+the configuration. Empty lists remove a side. At narrow widths, optional items
+are removed before mode and contextual actions; their order within each side is
+preserved. `enabled = false` hides the bar. Errors remain readable above it.
+
+Latency is an optional diagnostic: at most one Ping runs every 60 seconds, with
+a five-second display deadline, on the existing Telegram connection. A late
+probe displays unavailable; another probe waits until the previous request
+finishes, avoiding a backlog during outages. It includes SDK
+queueing/retries and is **not** the time for a message to arrive. No measurement
+runs during drawing. Removing `latency` from both sides, or disabling the bar,
+disables these extra requests. A dash means unavailable; disconnects invalidate
+measurements, samples older than 90 seconds are not displayed, and account
+switches clear all observations. DC identifies the primary session, not every
+server used for media transfers. The bar does not infer DC from geography.
+
+## Sidebar
+
+```lua
+sidebar = { width = 30, time_color = "cyan", unread_color = "yellow" },
+```
+
+Width accepts 24–60 terminal columns and shrinks when necessary to leave at
+least 48 columns for the conversation. Below 80 columns, one pane is shown.
+Colors use the named [terminal palette](en-Appearance). Titles keep their
+per-chat color; time and unread counts have independent fixed columns. Counts
+over 999 display `999+` without widening the column.
+
+F4 toggles the sidebar in navigation and composition. In wide windows it keeps
+the composer active; in a narrow window it returns to the chat list and keeps
+the draft. Tab/Shift-Tab or returning to Chats reveals the sidebar. Holding F4
+does not repeatedly toggle where the terminal reports repeat events. This is
+a press-to-toggle action, so release-event support is unnecessary. Rebind it:
+
+```lua
+{ context = "global", on = { "<A-b>" }, run = "toggle_sidebar" },
+```
+
+The toggle leaves dialogs, selection and messages intact. An empty session keeps
+the list visible until a chat is opened. Sidebar visibility is local UI state;
+it is not a Telegram folder setting.
+
 ## File locations
 
-`config.lua`, `settings.conf` and `appearance.json` use the configuration directory.
+`config.lua`, `settings.conf`, `appearance.json` and `navigation.json` use the configuration directory.
+`navigation.json` remembers the last opened chat by Telegram account ID; it stores no draft text.
 The session, message database and media use the data directory. Defaults:
 
 | OS | Configuration directory | Data directory |
@@ -105,10 +172,12 @@ binding can become visible again.
 | `quit`, `redraw`, `next_account`, `add_account` | Global lifecycle/account controls |
 | `help`, `settings`, `accounts` | Navigation; open or toggle the overlay |
 | `open`, `cancel`, `focus` | Contextual activation, dismissal, pane/QR switching |
+| `toggle_sidebar` | Show/hide the sidebar in navigation or composition |
 | `up`, `down`, `page_up`, `page_down` | List selection, rendered-row scrolling, or search selection; accept `count` |
 | `message_up`, `message_down` | Conversation message cursor; accept `count` |
 | `oldest`, `latest` | First/last chat, or loaded-history start/latest conversation |
-| `compose`, `send`, `newline` | Conversation/editor |
+| `compose`, `send`, `newline` | Enter a draft or reply to the explicit conversation selection / send / newline |
+| `preview` | Expand a selected image or sticker; `preview` context controls the expanded view |
 | `home`, `end`, `left`, `right`, `backspace`, `delete`, `clear`, `delete_word` | Editors |
 | `filter`, `refresh`, `chat_info` | Navigation; title filter, lists refresh, IDs |
 | `folder_previous`, `folder_next` | Chat list folders |
@@ -126,4 +195,4 @@ Use [Keybindings](en-Keybindings) for defaults and [Appearance](en-Appearance)
 for the `colors` table and the precedence of in-app overrides.
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/78baaeca047db1a41d7964b855c51055f9b1fd6a/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/ba2a22bcdcdcecb5c7c3a6a1924d747ae7166e1c/docs/wiki)

@@ -29,4 +29,4 @@ Telegram 返回的间隔主动补取差异。离开聊天或终端失去焦点�
 目前尚未进行与 Telegram Desktop 的端到端延迟对比测试。
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/78baaeca047db1a41d7964b855c51055f9b1fd6a/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/ba2a22bcdcdcecb5c7c3a6a1924d747ae7166e1c/docs/wiki)

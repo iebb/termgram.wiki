@@ -40,4 +40,4 @@ Archive（ID `1`）是独立文件夹；All chats（ID `0`）不展示归档聊�
 实现参考：[Telegram 文件夹协议](https://core.telegram.org/api/folders)。
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/78baaeca047db1a41d7964b855c51055f9b1fd6a/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/ba2a22bcdcdcecb5c7c3a6a1924d747ae7166e1c/docs/wiki)

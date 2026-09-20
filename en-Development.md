@@ -2,7 +2,7 @@
 
 [简体中文](zh-CN-Development) · [Guide](en-Home)
 
-Follow [AGENTS.md](https://github.com/iebb/termgram/blob/78baaeca047db1a41d7964b855c51055f9b1fd6a/AGENTS.md). Start from a described problem, inspect
+Follow [AGENTS.md](https://github.com/iebb/termgram/blob/ba2a22bcdcdcecb5c7c3a6a1924d747ae7166e1c/AGENTS.md). Start from a described problem, inspect
 upstream behavior and callers, implement, then validate. Local plans and
 investigation output belong in ignored `dev-notes/`; user documentation belongs
 here in both languages. Use descriptive feature branches and atomic buildable
@@ -128,7 +128,7 @@ update correctness can no longer be kept narrow.
 Update all Yazi Git revisions together. Prefer released dependencies or immutable
 Git revisions; never depend on sibling local checkouts. For copied code retain
 licenses and document the repository, revision, source path and adaptations in
-[vendor/README.md](https://github.com/iebb/termgram/blob/78baaeca047db1a41d7964b855c51055f9b1fd6a/vendor/README.md). Remove superseded infrastructure
+[vendor/README.md](https://github.com/iebb/termgram/blob/ba2a22bcdcdcecb5c7c3a6a1924d747ae7166e1c/vendor/README.md). Remove superseded infrastructure
 instead of maintaining two paths indefinitely.
 
 ## UX maintenance
@@ -140,8 +140,19 @@ cached search is not a server query, and a loading badge is not an empty result.
 Color supplements focus markers rather than carrying meaning alone.
 
 Keep English and Simplified Chinese pages together. The small
-[Wiki export workflow](https://github.com/iebb/termgram/blob/78baaeca047db1a41d7964b855c51055f9b1fd6a/docs/wiki/README.md) validates page parity and internal links,
+[Wiki export workflow](https://github.com/iebb/termgram/blob/ba2a22bcdcdcecb5c7c3a6a1924d747ae7166e1c/docs/wiki/README.md) validates page parity and internal links,
 then maps this directory to GitHub Wiki filenames without a documentation framework.
 
+The statusline follows Yazi’s ordered status components and Codex’s finite item
+list, with no copied code. `src/statusline.rs` owns declarative configuration and
+ephemeral metrics; `src/ui/statusline.rs` fits them to terminal cells. Optional
+Ping observations use the existing Grammers client in an owned task that aborts
+on shutdown/account switch and never consumes the update stream.
+
+`src/ui/transcript.rs` owns message presentation; `src/ui/chats.rs` uses Ratatui
+Table for semantic columns. The transcript retains the existing text wrapping,
+action dispatch, media slots and viewport ownership; small render regressions
+cover hit precedence and message visibility when width changes.
+
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/78baaeca047db1a41d7964b855c51055f9b1fd6a/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/ba2a22bcdcdcecb5c7c3a6a1924d747ae7166e1c/docs/wiki)

@@ -41,7 +41,7 @@ exits. This option is read before the Telegram credentials `.env` is loaded.
 
 The app restores terminal modes on normal exit, initialization failure and the
 panic hook. One owner coordinates text and graphics cleanup. Upstream revisions,
-licenses, and small adaptations are recorded in [vendor provenance](https://github.com/iebb/termgram/blob/78baaeca047db1a41d7964b855c51055f9b1fd6a/vendor/README.md).
+licenses, and small adaptations are recorded in [vendor provenance](https://github.com/iebb/termgram/blob/ba2a22bcdcdcecb5c7c3a6a1924d747ae7166e1c/vendor/README.md).
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/78baaeca047db1a41d7964b855c51055f9b1fd6a/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/ba2a22bcdcdcecb5c7c3a6a1924d747ae7166e1c/docs/wiki)

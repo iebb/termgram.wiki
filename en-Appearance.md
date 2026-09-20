@@ -59,5 +59,35 @@ Configuration errors are reported through the existing Lua configuration loader.
 
 Font reference: [Nerd Fonts font variants](https://github.com/ryanoasis/nerd-fonts/wiki/FAQ-and-Troubleshooting).
 
+## Chat list columns
+
+Titles use the configured chat color. Time defaults to cyan and unread counts to
+yellow; both are right-aligned independently of title length. A marker and an
+underlined selected title identify focus without covering colors with a reversed
+row. Nerd Font chat/pin icons share the title column; CJK and emoji names truncate
+by terminal cells. The compact sidebar defaults to 30 columns and F4 toggles it.
+See [Lua configuration](en-Configuration) for width and semantic color options.
+
+## Conversation layout
+
+Each message has a separate author header, with local time, outgoing delivery
+state and optional message ID aligned on the right. Incoming authors use stable
+colors from the terminal palette; outgoing authors use green. Body text keeps the
+terminal's default foreground and background. Earlier dates include month/day;
+other years include the year. On very narrow headers, optional IDs yield space to
+the author and delivery/time information.
+
+Replies occupy their own row above text/media. A thin left marker identifies the
+selected message; the current reply, attachment or link action also gains emphasis.
+Body, action rows and inline media share a small two-column gutter. A blank line
+separates messages. File labels describe the file and active transfer state;
+selection-specific keys belong in the bottom bar. `o` expands selected media,
+`i` replies, and `g n` / `g p` move among actions.
+
+Resizing and sidebar toggles retain the anchored message. If reflow removes the
+old physical row, the viewport returns to that message's header rather than its
+trailing separator. This is a message/row anchor, not an exact text-character
+position across different wrapping widths.
+
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/78baaeca047db1a41d7964b855c51055f9b1fd6a/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/ba2a22bcdcdcecb5c7c3a6a1924d747ae7166e1c/docs/wiki)

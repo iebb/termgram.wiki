@@ -49,4 +49,4 @@ success indicator. Local appearance settings do not modify Telegram folders.
 Implementation reference: [Telegram dialog filters](https://core.telegram.org/api/folders).
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/78baaeca047db1a41d7964b855c51055f9b1fd6a/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/ba2a22bcdcdcecb5c7c3a6a1924d747ae7166e1c/docs/wiki)
