@@ -9,11 +9,16 @@ Termgram 使用 Telegram 的 MTProto 用户 API，访问已有私聊和群组。
 | --- | --- |
 | 安装、登录、从源码构建 | [快速入门](zh-CN-Getting-Started) |
 | 学习快捷键、迁移旧绑定 | [快捷键](zh-CN-Keybindings) |
+| 浏览命令、补全聊天或文件夹名称 | [冒号命令](zh-CN-Commands) |
 | 改键、配置群聊直达、修改输入提示 | [Lua 配置](zh-CN-Configuration) |
 | 阅读、回复、发文件、切换账号 | [日常操作](zh-CN-UX) |
+| 按用户名打开聊天、加入邀请、查看权限 | [聊天发现与资料](zh-CN-Chats) |
 | 切换 Telegram 文件夹 | [文件夹](zh-CN-Folders) |
 | 置顶聊天或消息、浏览置顶 | [置顶](zh-CN-Pins) |
-| 搜索本地缓存消息 | [本地正则搜索](zh-CN-Search) |
+| 阅读投票与测验、投票或撤回 | [投票](zh-CN-Polls) |
+| 添加、移除和阅读消息回应 | [回应](zh-CN-Reactions) |
+| 搜索本地或云端历史并筛选 | [消息搜索](zh-CN-Search) |
+| 桌面提醒、聊天静音与未读提及 | [通知设置](zh-CN-Notifications) |
 | 设置聊天和文件夹颜色 | [外观](zh-CN-Appearance) |
 | 预览文件、在文件管理器中定位 | [附件](zh-CN-Attachments) |
 | 理解离线行为、清理缓存 | [缓存与同步](zh-CN-Synchronization) |
@@ -24,10 +29,12 @@ Termgram 使用 Telegram 的 MTProto 用户 API，访问已有私聊和群组。
 文档描述的是其来源版本；用 `tg --version` 查看已安装版本。程序里的 `?` 帮助会显示
 实际生效的 Lua 绑定。文档提供英文和简体中文；当前界面使用英文，输入框占位提示可自定义。
 
-当前范围不包含广播频道、秘密聊天、通话、故事、回应、贴纸/GIF 选择器、全服务器消息搜索、
-联系人管理、创建聊天、群管理、投票、通知，以及主动编辑、删除或转发消息。
-其他客户端产生的消息编辑和删除会同步。文件夹在官方客户端创建与编辑。
+当前范围不包含广播频道、秘密聊天、通话、故事、贴纸/GIF 选择器、全服务器消息搜索、
+联系人管理、新建群组和群管理。也未实现话题导航、云草稿、多个账号同时在线、持久发送队列、
+相册、定时/静默发送及 typing 状态。
+已支持编辑、删除、复制、转发和 Saved Messages，见[日常操作](zh-CN-UX)。
+文件夹在官方客户端创建与编辑。
 支持的链接和机器人按钮见[日常操作](zh-CN-UX)。
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/ba2a22bcdcdcecb5c7c3a6a1924d747ae7166e1c/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/478ccc7040b94acbd02be916158ca6f837b33765/docs/wiki)

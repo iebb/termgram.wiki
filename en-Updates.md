@@ -63,4 +63,4 @@ session files are never supplied to CI. This project is unofficial and is not
 affiliated with Telegram.
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/ba2a22bcdcdcecb5c7c3a6a1924d747ae7166e1c/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/478ccc7040b94acbd02be916158ca6f837b33765/docs/wiki)

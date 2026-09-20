@@ -2,7 +2,7 @@
 
 [English](en-Development) · [指南首页](zh-CN-Home)
 
-遵循 [AGENTS.md](https://github.com/iebb/termgram/blob/ba2a22bcdcdcecb5c7c3a6a1924d747ae7166e1c/AGENTS.md)：先理解问题、上游实现及调用方，决定设计、完成实现后
+遵循 [AGENTS.md](https://github.com/iebb/termgram/blob/478ccc7040b94acbd02be916158ca6f837b33765/AGENTS.md)：先理解问题、上游实现及调用方，决定设计、完成实现后
 再验证。本地计划与调查输出放在忽略的 `dev-notes/`，用户文档在这里同步维护两种语言。
 使用描述性功能分支与可构建的原子 Conventional Commits；功能拆分为独立 PR，有依赖时明确基底分支。
 
@@ -49,6 +49,11 @@ flowchart LR
 - `src/app.rs` 管理选择、焦点、草稿和请求代次，功能 reducer 在 `src/app/`，渲染在 `src/ui/`。
 - `src/keymap.rs` 加载声明式 Lua，把 Yazi 按键映射为动作。上下文、数量、组合键和提示使用
   同一组绑定。`config.lua` 归用户所有，托管设置和账号外观另存。
+- `src/actions.rs`、`src/commands.rs` 为命令、帮助和补全共享有限的动作元数据，
+  命令保留账号/聊天/消息身份。配置完整校验后才由终端所有者应用；解析或模式切换失败保留旧设置。
+- `src/drafts.rs` 按 Telegram 用户和聊天身份保存正文及编辑草稿，与可清理的历史缓存分开。
+  `src/clipboard.rs`、`src/terminal/clipboard.rs` 将数据交给现有附件暂存流程；
+  原生剪贴板只有一个所有者，终端 MIME 事件使用已有 Yazi reader。
 - `src/telegram/local.rs` 在联网前打开账号缓存，处理本地请求、限制认证前的待执行命令并
   持久保存更新。`src/cache.rs` 负责迁移、历史覆盖范围、修订与保留策略。
 - `src/telegram/mod.rs` 管理客户端、更新流和任务生命周期，`requests.rs` 限制普通 RPC，
@@ -86,6 +91,7 @@ flowchart LR
 | Telegram Desktop `4d4da471fbee771c10e173a83c003ba1728989f1` | 活跃群恢复、原生过滤规则、本地优先存储 | 通过 Telegram API/Grammers 对齐行为，不复制 Desktop 存储格式 |
 | Grammers 0.10.0 | MTProto 传输与更新顺序 | 批次/游标/活跃群的局部补丁，保留上游许可证 |
 | libSQL / regex / mlua / tempfile / ratatui-image | 数据库、正则、有界 Lua 求值、临时文件、内联渲染 | 应用 schema、资源限制、命令与 UX |
+| arboard / notify-rust | 原生剪贴板与桌面通知适配 | 草稿暂存、账号/请求身份、通知条件与隐私 |
 
 参考源码：[Yazi](https://github.com/sxyazi/yazi/tree/9203fd2604f867ab5ec18f24203b918975c4c00a)、
 [Codex TUI](https://github.com/openai/codex/tree/78245b47af2a7aafcabe025828ceecca69db4df1/codex-rs/tui)、
@@ -99,7 +105,7 @@ Grammers 集成。本次保留 Grammers，把所需修改限制在有说明的 S
 
 升级时统一更新所有 Yazi Git revision。优先发行依赖或不可变 Git revision，不能依赖
 机器旁边的本地 checkout。复制源码必须保留许可证，并在
-[vendor/README.md](https://github.com/iebb/termgram/blob/ba2a22bcdcdcecb5c7c3a6a1924d747ae7166e1c/vendor/README.md) 记录仓库、版本、原路径与修改。
+[vendor/README.md](https://github.com/iebb/termgram/blob/478ccc7040b94acbd02be916158ca6f837b33765/vendor/README.md) 记录仓库、版本、原路径与修改。
 替换后删除废弃基础设施，避免长期维护两条路径。
 
 ## UX 维护
@@ -108,7 +114,7 @@ Grammers 集成。本次保留 Grammers，把所需修改限制在有说明的 S
 切换视图保留草稿与阅读位置。明确范围：加载窗口不是全量历史，缓存搜索不是服务器搜索，
 加载中不等于没有结果。颜色辅助焦点标记，不单独承担状态含义。
 
-英文与简体中文一起更新。[Wiki 导出流程](https://github.com/iebb/termgram/blob/ba2a22bcdcdcecb5c7c3a6a1924d747ae7166e1c/docs/wiki/README.md) 校验页面对应关系和内部链接，
+英文与简体中文一起更新。[Wiki 导出流程](https://github.com/iebb/termgram/blob/478ccc7040b94acbd02be916158ca6f837b33765/docs/wiki/README.md) 校验页面对应关系和内部链接，
 再将源目录映射为 GitHub Wiki 文件名，无需引入文档框架。
 
 底栏借鉴 Yazi 的有序状态组件与 Codex 的有限组件列表，没有复制代码。
@@ -121,4 +127,4 @@ Grammers 集成。本次保留 Grammers，把所需修改限制在有说明的 S
 点击优先级与宽度变化后的消息可见性。
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/ba2a22bcdcdcecb5c7c3a6a1924d747ae7166e1c/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/478ccc7040b94acbd02be916158ca6f837b33765/docs/wiki)

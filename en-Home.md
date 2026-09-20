@@ -10,11 +10,16 @@ time. Cached messages are available while it reconnects.
 | --- | --- |
 | Install, sign in, or build from source | [Get started](en-Getting-Started) |
 | Learn the keys or migrate older bindings | [Keybindings](en-Keybindings) |
+| Browse commands and complete chat or folder names | [Commands](en-Commands) |
 | Remap keys, jump to a saved chat, change ghost text | [Lua configuration](en-Configuration) |
 | Read, reply, send files, and switch accounts | [Daily workflows](en-UX) |
+| Open a username, join an invitation, or inspect chat permissions | [Chat discovery and details](en-Chats) |
 | Navigate Telegram folders | [Folders](en-Folders) |
 | Pin chats or messages, browse pins | [Pins](en-Pins) |
-| Find text in cached messages | [Local regex search](en-Search) |
+| Read polls and quizzes, vote or retract a vote | [Polls](en-Polls) |
+| Add, remove and read message reactions | [Reactions](en-Reactions) |
+| Search local or cloud history with filters | [Message search](en-Search) |
+| Desktop alerts, chat mute and unread mentions | [Notification settings](en-Notifications) |
 | Color a chat or folder | [Appearance](en-Appearance) |
 | Preview or reveal a file | [Attachments](en-Attachments) |
 | Understand offline behavior or clear the cache | [Cache and synchronization](en-Synchronization) |
@@ -27,12 +32,15 @@ with `tg --version`. The app's `?` help reflects your actual Lua bindings.
 Documentation is available in English and Simplified Chinese; the interface
 currently uses English text, with configurable composer ghost text.
 
-Broadcast channels, secret chats, calls, stories, reactions, sticker/GIF pickers,
-server-wide message search, contact management, chat creation, group
-administration, polls, notifications, and outgoing edits/deletes/forwarding are
-outside the current scope. Incoming edits and deletions are synchronized.
+Broadcast channels, secret chats, calls, stories, sticker/GIF pickers,
+server-wide message search, contact management, creating groups and group
+administration are outside this revision’s scope. Forum-topic navigation, cloud
+drafts, simultaneous account connections, durable send queues, albums, scheduled
+or silent sending and typing indicators are also not implemented.
+Message editing, deletion, copying, forwarding and Saved Messages are supported;
+see [daily workflows](en-UX).
 Folders are created and edited in an official client. Supported messages, links
 and bot buttons are described in [daily workflows](en-UX).
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/ba2a22bcdcdcecb5c7c3a6a1924d747ae7166e1c/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/478ccc7040b94acbd02be916158ca6f837b33765/docs/wiki)

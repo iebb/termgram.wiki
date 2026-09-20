@@ -8,6 +8,8 @@
 
 | 上下文 | 按键 | 动作 |
 | --- | --- | --- |
+| 聊天列表 / 内容区 | g m | 浏览未读提及及回复给你的消息 |
+| 搜索 / 提及 | Ctrl-R | 刷新当前搜索或未读提及 |
 | 全局 | Ctrl-C / Ctrl-L | 退出 / 重绘 |
 | 全局 | F2 / F3 | 下一个账号 / 添加账号 |
 | 主界面 | F4 | 展开/收起侧栏，保留草稿 |
@@ -30,6 +32,8 @@
 | 会话 | Up/Down | 按显示行滚动 |
 | 会话 | PageUp/PageDown | 滚动十个显示行 |
 | 会话 | G 或 End | 回到最新消息并跟随新消息 |
+| 会话 | g u | 从首条未读继续阅读 |
+| 聊天列表 / 会话 | g r / g U | 将整个聊天标为已读 / 标记未读提醒 |
 | 会话 | g g 或 Home | 当前加载窗口中最早的消息 |
 | 会话 | i | 回复明确选中的消息；未选择时输入消息 |
 | 会话 | Enter | 激活选中项；无选择时进入输入 |
@@ -40,6 +44,14 @@
 | 会话 | O | 在系统文件管理器中定位附件 |
 | 会话 | / / c | 本地正则搜索 / 聊天颜色 |
 | 会话 | p / P | 置顶/取消置顶所选消息；打开置顶列表 |
+| 会话 | v | 打开选中的[投票或测验](zh-CN-Polls) |
+| 投票 | Space/Enter，然后 Ctrl-S | 选择答案，然后提交 |
+| 投票 | u / Ctrl-R / Esc | 准备撤回投票 / 刷新 / 关闭 |
+| 会话 | g e | 打开选中消息的[回应](zh-CN-Reactions) |
+| 回应 | Enter/Space / u / Ctrl-R / Esc | 添加或移除 / 移除本人的 emoji 回应 / 刷新 / 关闭 |
+| 聊天资料（`:info`） | j/k 或滚轮 / Ctrl-R / Esc | 滚动 / 刷新 / 关闭 |
+| 邀请预览（`:join`） | Up/Down，然后 Enter | 选择并确认；默认选中取消 |
+| 帮助 / 状态 | j/k 或滚轮 / Esc | 按换行后的内容滚动 / 关闭 |
 | 置顶消息 | Enter / Esc | 打开所选消息/关闭 |
 | 置顶消息 | Ctrl-N / Ctrl-P | 下一页/上一页 |
 | 置顶消息 | p / U | 确认取消置顶/取消全部置顶 |
@@ -63,6 +75,16 @@
 | 搜索 | Tab / Ctrl-F | 更改范围 / 编辑查询 |
 | 搜索 | Ctrl-N / Ctrl-P | 下一页 / 上一页结果 |
 | 搜索 | Up/Down、PageUp/PageDown | 选择结果 / 移动十个结果 |
+| 会话 | e | 编辑所选消息或继续本地编辑 |
+| 会话 | d | 检查所选已送达消息的删除范围 |
+| 会话 | y / Y | 复制正文或说明 / 复制 Telegram 消息链接 |
+| 会话 | f / g S | 选择转发目标 / 准备转发到 Saved Messages |
+| 导航 | g s | 打开当前账号的 Saved Messages |
+| 转发预览 | Enter / Esc 或 Ctrl-C | 转发 / 取消；已提交请求继续在后台执行 |
+| 删除确认框 | Up/Down 或 k/j，然后 Enter | 选择范围并确认；默认选中取消 |
+| 删除确认框 | Esc | 关闭；已经提交的请求继续执行 |
+| 消息编辑 | Enter / Esc 或 Ctrl-C / Ctrl-D | 保存 / 保留并关闭 / 丢弃编辑 |
+| 消息编辑 | Shift-Enter 或 Ctrl-J | 换行 |
 
 `20k` 这类数字前缀在两个导航面板中生效。如果希望一个快捷键直接跳 N 条，
 在 [Lua 配置](zh-CN-Configuration) 中设置 `count`。
@@ -75,5 +97,15 @@
 导航中的数字用作数量前缀，已去掉旧的账号数字直达提示。
 Lua 解析之后不再有另一套硬编码按键兜底。
 
+点击回复引用区跳到原消息。选中回复时 Enter 默认跳转该目标，`g n` / `g p`
+切换其他操作。点击媒体会选中附件，此时 Enter 激活附件操作。
+
+导航模式按 `:` 打开[冒号命令](zh-CN-Commands)。Tab/Shift-Tab 或 Ctrl-N/Ctrl-P
+补全前后候选；Up/Down 召回匹配前缀的历史；Enter 执行；Esc/Ctrl-C 取消。
+
+输入框 Ctrl-O 打开附件列表，其中 a/p/d/o/O/i 分别添加、切换照片或文件、移除、预览、定位和编辑说明，见[附件](zh-CN-Attachments)。
+
+会话、输入框和附件列表中的 Ctrl-V / Ctrl-Alt-V 粘贴原生剪贴板的文件、图片或文字；也可用 `:paste`，不会自动发送。
+
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/ba2a22bcdcdcecb5c7c3a6a1924d747ae7166e1c/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/478ccc7040b94acbd02be916158ca6f837b33765/docs/wiki)

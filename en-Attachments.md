@@ -2,6 +2,123 @@
 
 [简体中文](zh-CN-Attachments) · [Guide](en-Home)
 
+## Prepare files to send
+
+Use `:attach /absolute/path` in an open chat. Multiple paths can be quoted using
+your platform's argument syntax; local `file:` URLs also work. Paths are parsed
+by Yazi, without executing a shell or expanding variables. Plain terminal paste
+in the conversation enters the composer as text by default, including paths.
+
+Files are added to that chat's draft in the background, without uploading.
+The composer shows the count. Open `:attachments` or press Ctrl-O in the composer
+to review the names, sizes and chosen send format. Click a row or use j/k to select.
+
+| Key in attachment review | Behavior |
+| --- | --- |
+| a | Open `:attach` to add files |
+| p | Toggle a supported image between Telegram photo and original file |
+| d / Delete | Remove the selected reference, or cancel pending preparation |
+| o / Enter | Preview a supported image; Esc returns to the list |
+| O | Reveal the original in the system file manager |
+| i | Return to the caption editor |
+| Esc | Return to the previous view, keeping the draft |
+
+Enter **in the composer** sends the reviewed files. The first file carries the
+composer caption and reply target. There are at most eight files and 2 GiB per
+draft. Uploads and downloads share a queue of at most 32 tasks with three running
+at once. Files in the same chat are uploaded in admission order. This revision sends individual messages; album grouping follows later.
+
+File references, chosen formats and content fingerprints survive normal restarts
+with the [local draft](en-UX). Removing an attachment never deletes its original.
+Before any upload, Termgram checks the fingerprint while creating a private
+upload copy. Missing or changed originals fail with a retryable status; reattach
+changed files to review their new content. Upload copies are removed when their
+transfer finishes or is cancelled. Adding files to one chat and switching chats
+while preparation runs does not move the result to the new conversation.
+
+To stage recognizable pasted paths automatically, opt in through Lua:
+
+```lua
+attachments = { auto_attach_paths = true },
+```
+
+This adds files to the draft; it still requires explicit send. Unrecognized input
+remains text. Bindings use the `attachments` context and the actions `attach`,
+`attachments`, `remove_attachment`, `attachment_format`, `preview` and `reveal`.
+
+## Paste from the clipboard
+
+Use `:paste`, Ctrl-V or Ctrl-Alt-V in the conversation/composer. In attachment
+review these shortcuts also add files, and `?` opens the effective key list.
+With no detected terminal MIME capability, the native clipboard reads a file list first, preserving every original file
+within the draft limit. If there is no file list, an image becomes a PNG draft
+asset; ordinary text is inserted at the saved cursor. Nothing is sent until you
+send from the composer. Lua action: `paste_clipboard`.
+
+```lua
+attachments = {
+  auto_attach_paths = false,
+  clipboard_as_photo = true,
+  terminal_clipboard = true,
+},
+```
+
+Set `clipboard_as_photo = false` to start clipboard images in original-file
+mode; `p` still changes individual images in review. Bitmap data is limited to
+128 MiB after the OS read, the PNG asset to 16 MiB and text to 1 MiB. A ten-second
+preparation timeout keeps the interface responsive. If the OS call is still
+running, another read is rejected until it finishes; timeout does not spawn a
+second blocked reader. Late results are discarded and their unused assets removed.
+
+Unsent screenshots live beside the user-state database in
+`<state filename>.attachments/<Telegram account ID>/`, outside download-cache
+retention. Normal restart keeps referenced drafts. Removal and successful send
+release owned files after the last active reference; failures keep the retry's
+file. Startup removes orphaned screenshot assets for that account, preserving
+persisted drafts and in-process drafts still waiting for a background save.
+
+| Environment | Clipboard backend |
+| --- | --- |
+| macOS / Windows | arboard native file lists, images and text |
+| Linux X11 / XWayland | arboard X11 backend |
+| Linux Wayland | arboard data-control backend when the compositor supports it; X11 fallback |
+| WSL | Native first, then Windows PowerShell clipboard data and `wslpath`; child processes have output limits and a four-second timeout |
+| SSH / no desktop clipboard | A detected OSC 5522 terminal can supply images/text; otherwise use `:attach` with files readable on this host |
+
+Cmd-V and Ctrl-Shift-V are usually handled by the terminal. They may deliver
+text paths, or no image at all. Use `:paste` when the terminal captures the
+application shortcuts. Reading the native clipboard on an SSH host does not
+read the local desktop's clipboard. Cross-platform clipboard access depends on
+the desktop session and its permissions; no additional terminal input reader is used.
+
+## Terminal MIME paste
+
+When the terminal positively reports OSC 5522 support, `:paste` and the clipboard
+shortcuts request its clipboard instead. The terminal's own paste shortcut can
+also supply a MIME paste event. Set `attachments.terminal_clipboard = false` to
+keep native reads and ordinary terminal text paste.
+
+Files are preferred, followed by PNG/JPEG/WebP/GIF and plain UTF-8 text. Encoded
+images keep their original bytes in draft-owned files; they are not converted to
+PNG. GIFs use original-file mode. Images are limited to 16 MiB encoded, 8192 pixels
+per dimension and 128 MiB decoded. Text and file lists are limited to 1 MiB.
+
+Only one terminal read is pending at a time. Each request phase expires after ten
+seconds. A timeout, denied permission, busy terminal or unsupported content is
+reported in the status bar; it does not silently read a different clipboard.
+Switching chats keeps the captured draft destination. Cancellation or account
+switching discards late results. Search, filter, command and login fields accept
+only plain text and cancel if their destination changes.
+
+Over SSH the terminal can transmit image bytes and text. A file URL still refers
+to a path on the terminal's host; Termgram rejects that file list rather than
+assuming the remote machine has the same file. Use `:attach` for files already
+available remotely. OSC 5522 requires support through the complete terminal and
+multiplexer chain; SSH/tmux combinations have not all been exercised. The single
+Yazi input parser and TTY owner handle negotiation, payloads and exit restoration.
+
+## Received files
+
 Select an attachment with `j/k` (or click it) and press uppercase `O` (`Shift-O`)
 to reveal it in your system file manager. This is a single press, not a timed
 hold gesture. Reported key-repeat events are ignored. A second activation while
@@ -43,8 +160,7 @@ previews are requested, with at most two preview downloads pending in the app;
 all network transfers share a bounded worker. Animated TGS/WebM stickers show
 Telegram's raster thumbnail and are labeled as static previews. Failed previews
 remain retryable through `o` or Enter after selection. Ctrl-L redraws; terminal protocol details
-are in [Terminal](en-Terminal). Drop local file paths to upload as described in
-[Daily workflows](en-UX).
+are in [Terminal](en-Terminal). Use `:attach` to prepare local files before sending.
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/ba2a22bcdcdcecb5c7c3a6a1924d747ae7166e1c/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/478ccc7040b94acbd02be916158ca6f837b33765/docs/wiki)

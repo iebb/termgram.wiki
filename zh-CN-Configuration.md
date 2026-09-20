@@ -5,9 +5,9 @@
 ## 加载配置
 
 把 `config.lua` 放在 `settings.conf` 旁，或用 `TERMGRAM_CONFIG` 指定路径。
-重启后生效，可以从[配置示例](https://github.com/iebb/termgram/blob/ba2a22bcdcdcecb5c7c3a6a1924d747ae7166e1c/examples/config.lua)开始。配置返回一个 Lua table，
+使用 `:config reload`（或 `:reload`）即可加载修改，无需重启，可以从[配置示例](https://github.com/iebb/termgram/blob/478ccc7040b94acbd02be916158ca6f837b33765/examples/config.lua)开始。配置返回一个 Lua table，
 支持 table、字符串、数学和 UTF-8 辅助函数，不提供文件系统、进程或插件接口。
-配置错误会显示提示，并继续使用默认快捷键。
+启动时配置错误会显示提示并使用默认值；运行中重载失败则保留已经生效的设置。
 
 ```lua
 return {
@@ -23,7 +23,7 @@ return {
 }
 ```
 
-上下文包括 `global`、`chats`、`conversation`、`compose`、`input`（登录与聊天过滤）
+上下文包括 `global`、`chats`、`conversation`、`compose`、`edit`、`forward`、`poll`、`reactions`、`attachments`、`command`、`input`（登录与聊天过滤）
 、`overlay`、`preview`、`pins` 和 `search`。具体上下文优先于全局绑定。同一上下文中配置相同按键会替换默认绑定；
 `run = "noop"` 删除绑定。组合键用独立按键列表表示，例如 `{ "g", "w" }`。
 配置会检查前缀冲突。组合键一秒后过期，Escape 可以取消尚未完成的组合键。
@@ -58,8 +58,8 @@ return {
 ```lua
 statusline = {
   enabled = true,
-  left = { "mode", "app", "account", "context" },
-  right = { "connection", "latency", "dc", "position" },
+  left = { "mode", "app", "account", "message", "context" },
+  right = { "notifications", "connection", "latency", "dc", "position" },
 },
 ```
 
@@ -68,7 +68,9 @@ statusline = {
 | `mode` | CHATS、NORMAL、SELECT、INSERT 或当前浮层模式 |
 | `app` | Termgram |
 | `account` | 本地账号槽位与 Telegram 显示名称 |
+| `message` | 选中或最后可见消息的时间、送达、置顶和媒体状态 |
 | `context` | 当前选择/帮助的实际快捷键，或可用更新 |
+| `notifications` | 当前焦点聊天已确认的静音状态和本地截止时间（[说明](zh-CN-Notifications)） |
 | `connection` | 正在连接、在线、重连或离线 |
 | `latency` | 主连接最近一次成功 Ping 的毫秒数 |
 | `dc` | 已认证会话的主数据中心 ID |
@@ -134,7 +136,8 @@ Lua 在凭据 `.env` 之前加载，因此 `TERMGRAM_CONFIG` 必须已存在于�
 更改会话路径不会移动设置或颜色文件。
 
 Lua 源码限制 64 KiB、VM 内存 8 MiB、约一百万条指令。未知字段、动作、别名和同上下文
-前缀冲突会报错；整个无效配置回退为默认值。不提供任意插件 API 或热重载。
+前缀冲突会报错；启动时整个无效配置回退为默认值，`:config reload` 失败则保留当前配置。
+不提供任意插件 API。
 
 ## 动作表
 
@@ -145,12 +148,23 @@ Lua 源码限制 64 KiB、VM 内存 8 MiB、约一百万条指令。未知字段
 | --- | --- |
 | `quit`、`redraw`、`next_account`、`add_account` | 全局退出、重绘、账号控制 |
 | `help`、`settings`、`accounts` | 导航；打开或切换浮层 |
+| `reload_config` | 校验并应用 Lua 文件，无需重启 |
 | `open`、`cancel`、`focus` | 按上下文激活、关闭、切换面板或二维码 |
 | `toggle_sidebar` | 在导航或输入时展开/收起侧栏 |
 | `up`、`down`、`page_up`、`page_down` | 列表选择、显示行滚动或搜索选择，支持 `count` |
 | `message_up`、`message_down` | 会话消息光标，支持 `count` |
 | `oldest`、`latest` | 首末聊天，或已加载历史起点/最新会话 |
+| `first_unread`、`mark_read`、`mark_unread` | 跳到首条未读、明确将聊天全部标为已读、设置 Telegram 未读提醒 |
+| `mentions` | 浏览 Telegram 未读提及及回复给你的消息 |
+| `mute_chat`、`unmute_chat` | 设置当前聊天的 Telegram 通知静音 |
 | `compose`、`send`、`newline` | 进入草稿或回复会话中明确选中的消息 / 发送 / 换行 |
+| `edit_message`、`discard_edit`、`delete_message` | 编辑已送达消息、丢弃本地编辑或检查删除范围 |
+| `copy_text`、`copy_link`、`forward_message`、`save_message`、`saved_messages` | 复制、预览转发或打开 Saved Messages |
+| `attach`、`attachments`、`paste_clipboard` | 添加文件、查看附件或粘贴到草稿 |
+| `remove_attachment`、`attachment_format` | 在附件列表中移除文件或切换照片/原文件格式 |
+| `poll`、`toggle_poll_answer`、`retract_vote` | 打开投票、选择答案或准备撤回 |
+| `reactions`、`clear_reactions` | 打开 emoji 回应或在选择器中移除本人的选择 |
+| `spoilers`、`expand_quote` | 在会话中揭示/隐藏剧透、展开/收起引用 |
 | `preview` | 展开所选图片或贴纸；大图通过 `preview` 上下文配置按键 |
 | `home`、`end`、`left`、`right`、`backspace`、`delete`、`clear`、`delete_word` | 编辑器 |
 | `filter`、`refresh`、`chat_info` | 导航；标题过滤、列表刷新、显示 ID |
@@ -167,5 +181,55 @@ Lua 源码限制 64 KiB、VM 内存 8 MiB、约一百万条指令。未知字段
 
 默认按键见[快捷键](zh-CN-Keybindings)，`colors` 表及应用内覆盖优先级见[外观](zh-CN-Appearance)。
 
+导航模式的 `command` 动作打开[冒号命令](zh-CN-Commands)。新增 `command` 上下文，
+可重绑 `complete_next`、`complete_previous`、`history_previous`、`history_next`、
+`open`、`cancel` 及输入编辑动作。底栏的模式会显示 COMMAND。
+命令栏默认用 Ctrl-C 取消；其他上下文仍用 Ctrl-C 退出。
+
+## 附件输入
+
+`attachments = { auto_attach_paths = false }` 默认将普通粘贴保留为文字。设为 `true` 后，识别到的本机路径会加入草稿，仍需主动发送。也可用 `:attach` 明确添加文件。列表操作见[附件](zh-CN-Attachments)。
+
+`attachments.clipboard_as_photo = true` 将剪贴板图片默认作为 Telegram 照片，设为 `false` 则作为原文件。可在 `conversation`、`compose`、`attachments` 上下文重绑 `paste_clipboard`。
+
+`attachments.terminal_clipboard = true` 在检测到支持时优先使用 OSC 5522 MIME 粘贴。设为 `false` 关闭此终端模式，使用原生剪贴板。见[终端](zh-CN-Terminal)。
+
+消息编辑使用 `edit` 上下文。会话中的 `edit_message` 打开/继续本地编辑，`discard_edit` 丢弃编辑；`edit` 中支持 `send`、`cancel`、`newline` 和常规输入动作。底栏显示 EDIT，所选消息的编辑时间也显示在底栏。
+
+会话动作 `delete_message` 打开删除确认；它与编辑器中删除下一个字符的 `delete`
+不同。确认框使用 `overlay` 上下文中的 `up`、`down`、`open` 和 `cancel`；
+底栏显示 DELETE，以及实际的范围选择和确认快捷键。
+
+`conversation` 中的 `copy_text` 和 `copy_link` 操作明确选中的消息，默认键为 `y` 和 `Y`。
+`attachments.terminal_clipboard` 控制 OSC 5522 媒体粘贴，不影响用户主动触发的 OSC 52
+文字复制。本机文字复制复用已有原生剪贴板依赖。
+
+`forward_message`（`f`）打开目标聊天补全，`save_message`（`g S`）准备转发给自己，
+`saved_messages`（`g s`）打开 Saved Messages。转发预览使用 `forward` 上下文，
+动作是 `send`（Enter）和 `cancel`（Esc/Ctrl-C）；底栏显示 FORWARD 和实际绑定。
+长按按键产生的重复事件不会提交刚打开的转发预览。
+
+桌面提醒使用 Lua 的 `notifications` 表，后端、预览、无声投递和合并方式见
+[通知设置](zh-CN-Notifications)。它与底栏名为 `notifications` 的组件分别配置。
+
+投票面板快捷键使用 `poll` 上下文，见[投票与测验](zh-CN-Polls)。
+
+回应选择器使用 `reactions` 上下文，见[消息回应](zh-CN-Reactions)。
+
+
+## 运行中重载
+
+`:config reload` 在后台校验整个文件，通过后一次替换快捷键、别名、颜色、布局、ghost text、
+图标、通知和媒体粘贴设置。文件丢失、无法读取或配置错误时保留当前配置和草稿；`:status`
+保留最近错误和配置路径。用 `return {}` 恢复默认。重载使用启动时选定的路径，不重读环境变量、
+凭据或账号偏好文件。
+
+延迟探测开关会直接传给当前 Telegram worker，无需重连。关闭后丢弃旧观测值，已提交的一次
+RPC 可以完成。MIME 粘贴模式由现有终端 owner 更改；正在进行的终端粘贴会完整取消，
+重载后重新粘贴即可。排队中的通知会取消，以免采用旧的隐私预览策略。
+
+可绑定动作 `reload_config`。`?` 中包含所有有效快捷键与命令；帮助和 `:status` 都支持
+j/k 和鼠标滚轮滚动。
+
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/ba2a22bcdcdcecb5c7c3a6a1924d747ae7166e1c/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/478ccc7040b94acbd02be916158ca6f837b33765/docs/wiki)

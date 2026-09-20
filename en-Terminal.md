@@ -41,7 +41,11 @@ exits. This option is read before the Telegram credentials `.env` is loaded.
 
 The app restores terminal modes on normal exit, initialization failure and the
 panic hook. One owner coordinates text and graphics cleanup. Upstream revisions,
-licenses, and small adaptations are recorded in [vendor provenance](https://github.com/iebb/termgram/blob/ba2a22bcdcdcecb5c7c3a6a1924d747ae7166e1c/vendor/README.md).
+licenses, and small adaptations are recorded in [vendor provenance](https://github.com/iebb/termgram/blob/478ccc7040b94acbd02be916158ca6f837b33765/vendor/README.md).
+
+## Clipboard
+
+Ctrl-V / Ctrl-Alt-V and `:paste` use OSC 5522 when the terminal reports support, or arboard on a background thread otherwise. Terminal MIME paste reuses Yazi’s parser and formatter, with request IDs and bounded transfers. The terminal owner enables and restores the negotiated mode. Disable it with `attachments.terminal_clipboard = false`. Ordinary text paste remains supported. Backend details, limits and WSL/SSH behavior: [Attachments](en-Attachments).
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/ba2a22bcdcdcecb5c7c3a6a1924d747ae7166e1c/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/478ccc7040b94acbd02be916158ca6f837b33765/docs/wiki)

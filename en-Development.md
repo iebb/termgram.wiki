@@ -2,7 +2,7 @@
 
 [简体中文](zh-CN-Development) · [Guide](en-Home)
 
-Follow [AGENTS.md](https://github.com/iebb/termgram/blob/ba2a22bcdcdcecb5c7c3a6a1924d747ae7166e1c/AGENTS.md). Start from a described problem, inspect
+Follow [AGENTS.md](https://github.com/iebb/termgram/blob/478ccc7040b94acbd02be916158ca6f837b33765/AGENTS.md). Start from a described problem, inspect
 upstream behavior and callers, implement, then validate. Local plans and
 investigation output belong in ignored `dev-notes/`; user documentation belongs
 here in both languages. Use descriptive feature branches and atomic buildable
@@ -62,6 +62,14 @@ flowchart LR
 - `src/keymap.rs` loads declarative Lua and maps Yazi keys to actions. Contexts,
   counts, chords and hints share one binding collection. `config.lua` is user
   owned; managed settings and account-specific appearance are separate files.
+- `src/actions.rs` and `src/commands.rs` share finite action metadata with help
+  and completion. Command targets are captured by account/chat/message identity.
+  Reload prepares a whole configuration before the terminal owner applies it;
+  a failed parse or terminal-mode change retains the previous settings.
+- `src/drafts.rs` keeps ordinary and edit drafts by Telegram user/chat identity,
+  separately from discardable history. `src/clipboard.rs` and
+  `src/terminal/clipboard.rs` feed existing attachment staging; native clipboard
+  work has one owner, and terminal MIME events use the existing Yazi reader.
 - `src/telegram/local.rs` opens the account cache before networking, serves local
   requests, bounds commands waiting for authentication, and persists changes.
   `src/cache.rs` owns schema migration, history coverage, revisions and retention.
@@ -112,6 +120,7 @@ bundled SQLite engine and reviewing the upstream WAL-reset fix.
 | Telegram Desktop `4d4da471fbee771c10e173a83c003ba1728989f1` | Active-group recovery, native filter semantics and local-first storage | Behavioral reference through Telegram API/Grammers; no Desktop storage-format clone |
 | Grammers 0.10.0 | MTProto transport and update ordering | Narrow batch/cursor/active-channel patches; retained upstream licenses |
 | libSQL / regex / mlua / tempfile / ratatui-image | Storage, regex, bounded Lua evaluation, partial files, inline rendering | Application schemas, limits, commands and UX |
+| arboard / notify-rust | Native clipboard and desktop notification adapters | Draft staging, account/request identity, alert eligibility and privacy |
 
 Source references: [Yazi](https://github.com/sxyazi/yazi/tree/9203fd2604f867ab5ec18f24203b918975c4c00a),
 [Codex TUI](https://github.com/openai/codex/tree/78245b47af2a7aafcabe025828ceecca69db4df1/codex-rs/tui),
@@ -128,7 +137,7 @@ update correctness can no longer be kept narrow.
 Update all Yazi Git revisions together. Prefer released dependencies or immutable
 Git revisions; never depend on sibling local checkouts. For copied code retain
 licenses and document the repository, revision, source path and adaptations in
-[vendor/README.md](https://github.com/iebb/termgram/blob/ba2a22bcdcdcecb5c7c3a6a1924d747ae7166e1c/vendor/README.md). Remove superseded infrastructure
+[vendor/README.md](https://github.com/iebb/termgram/blob/478ccc7040b94acbd02be916158ca6f837b33765/vendor/README.md). Remove superseded infrastructure
 instead of maintaining two paths indefinitely.
 
 ## UX maintenance
@@ -140,7 +149,7 @@ cached search is not a server query, and a loading badge is not an empty result.
 Color supplements focus markers rather than carrying meaning alone.
 
 Keep English and Simplified Chinese pages together. The small
-[Wiki export workflow](https://github.com/iebb/termgram/blob/ba2a22bcdcdcecb5c7c3a6a1924d747ae7166e1c/docs/wiki/README.md) validates page parity and internal links,
+[Wiki export workflow](https://github.com/iebb/termgram/blob/478ccc7040b94acbd02be916158ca6f837b33765/docs/wiki/README.md) validates page parity and internal links,
 then maps this directory to GitHub Wiki filenames without a documentation framework.
 
 The statusline follows Yazi’s ordered status components and Codex’s finite item
@@ -155,4 +164,4 @@ action dispatch, media slots and viewport ownership; small render regressions
 cover hit precedence and message visibility when width changes.
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/ba2a22bcdcdcecb5c7c3a6a1924d747ae7166e1c/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/478ccc7040b94acbd02be916158ca6f837b33765/docs/wiki)

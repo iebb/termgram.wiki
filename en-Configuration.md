@@ -5,10 +5,11 @@
 ## Load configuration
 
 Place `config.lua` beside Termgram's `settings.conf`, or set `TERMGRAM_CONFIG` to
-an explicit file path. Restart to load changes. Start with [the example](https://github.com/iebb/termgram/blob/ba2a22bcdcdcecb5c7c3a6a1924d747ae7166e1c/examples/config.lua).
+an explicit file path. Use `:config reload` (or `:reload`) to load changes without restarting. Start with [the example](https://github.com/iebb/termgram/blob/478ccc7040b94acbd02be916158ca6f837b33765/examples/config.lua).
 The file returns a Lua table; tables, strings, mathematics and UTF-8 helpers are
 available. Filesystem, process and plugin APIs are deliberately outside this
-configuration interface. Invalid files show an error and retain default bindings.
+configuration interface. Invalid files use defaults at startup; a failed reload
+keeps the settings already in use and reports the error.
 
 ```lua
 return {
@@ -24,7 +25,7 @@ return {
 }
 ```
 
-Contexts are `global`, `chats`, `conversation`, `compose`, `input` (login and chat
+Contexts are `global`, `chats`, `conversation`, `compose`, `edit`, `forward`, `poll`, `reactions`, `attachments`, `command`, `input` (login and chat
 filter), `overlay`, `preview`, `pins`, and `search`. A context takes precedence over global bindings. Rebinding
 an existing key replaces that binding. Use `run = "noop"` to remove a binding.
 A chord is a list of individual keys, such as `{ "g", "w" }`; ambiguous prefixes
@@ -67,17 +68,19 @@ segments; omitted fields keep these defaults:
 ```lua
 statusline = {
   enabled = true,
-  left = { "mode", "app", "account", "context" },
-  right = { "connection", "latency", "dc", "position" },
+  left = { "mode", "app", "account", "message", "context" },
+  right = { "notifications", "connection", "latency", "dc", "position" },
 },
 ```
 
 | Item | Meaning |
 | --- | --- |
-| `mode` | CHATS, NORMAL, SELECT, INSERT or the current overlay mode |
+| `mode` | CHATS, NORMAL, SELECT, INSERT, COMMAND or the current overlay mode |
 | `app` | Termgram |
 | `account` | Local account slot and Telegram display name |
+| `message` | Selected/last-visible message time, delivery, pin and media state |
 | `context` | Effective selection/help keys or an available update |
+| `notifications` | Focused chat’s confirmed mute state and local deadline ([details](en-Notifications)) |
 | `connection` | Connecting, online, reconnecting or offline |
 | `latency` | Latest completed primary-connection Ping in milliseconds |
 | `dc` | The authenticated session's home data center ID |
@@ -158,7 +161,7 @@ Changing the session path does not move settings or colors.
 Lua source is limited to 64 KiB, an 8 MiB VM budget, and approximately one million
 instructions. Unknown configuration fields, actions, aliases and ambiguous
 same-context prefixes are reported; the entire invalid configuration falls back
-to defaults. There is no arbitrary plugin API or live reload.
+to defaults at startup. A failed `:config reload` keeps the previous configuration. There is no arbitrary plugin API.
 
 ## Action reference
 
@@ -171,12 +174,23 @@ binding can become visible again.
 | --- | --- |
 | `quit`, `redraw`, `next_account`, `add_account` | Global lifecycle/account controls |
 | `help`, `settings`, `accounts` | Navigation; open or toggle the overlay |
+| `reload_config` | Validate and apply the Lua file without restarting |
 | `open`, `cancel`, `focus` | Contextual activation, dismissal, pane/QR switching |
 | `toggle_sidebar` | Show/hide the sidebar in navigation or composition |
 | `up`, `down`, `page_up`, `page_down` | List selection, rendered-row scrolling, or search selection; accept `count` |
 | `message_up`, `message_down` | Conversation message cursor; accept `count` |
 | `oldest`, `latest` | First/last chat, or loaded-history start/latest conversation |
+| `first_unread`, `mark_read`, `mark_unread` | Jump to the first unread message; explicitly read the chat or set Telegram’s unread reminder |
+| `mentions` | Browse Telegram unread mentions and replies to you |
+| `mute_chat`, `unmute_chat` | Set the current chat's Telegram notification mute |
 | `compose`, `send`, `newline` | Enter a draft or reply to the explicit conversation selection / send / newline |
+| `edit_message`, `discard_edit`, `delete_message` | Edit a delivered message, discard a local edit, or review deletion |
+| `copy_text`, `copy_link`, `forward_message`, `save_message`, `saved_messages` | Copy, review forwarding, or open Saved Messages |
+| `attach`, `attachments`, `paste_clipboard` | Add files, review attachments, or paste into the draft |
+| `remove_attachment`, `attachment_format` | Remove a draft file or switch photo/original format in attachment review |
+| `poll`, `toggle_poll_answer`, `retract_vote` | Open a poll, choose answers, or prepare vote retraction |
+| `reactions`, `clear_reactions` | Open emoji reactions or remove your choices in the picker |
+| `spoilers`, `expand_quote` | Reveal/hide spoilers and expand/collapse quotes in the conversation |
 | `preview` | Expand a selected image or sticker; `preview` context controls the expanded view |
 | `home`, `end`, `left`, `right`, `backspace`, `delete`, `clear`, `delete_word` | Editors |
 | `filter`, `refresh`, `chat_info` | Navigation; title filter, lists refresh, IDs |
@@ -194,5 +208,63 @@ binding can become visible again.
 Use [Keybindings](en-Keybindings) for defaults and [Appearance](en-Appearance)
 for the `colors` table and the precedence of in-app overrides.
 
+The `command` action opens the [command line](en-Commands) in navigation. Its
+`command` context can rebind `complete_next`, `complete_previous`,
+`history_previous`, `history_next`, `open`, `cancel` and input editing actions.
+Ctrl-C cancels command entry by default; it still quits in other contexts.
+
+## Attachment input
+
+`attachments = { auto_attach_paths = false }` keeps ordinary paste as text. Set it to `true` to stage recognized local paths, with explicit send still required. Use `:attach` for explicit file selection. Details and review keys: [Attachments](en-Attachments).
+
+`attachments.clipboard_as_photo = true` starts clipboard images as Telegram photos. Set `false` for original files. Rebind `paste_clipboard` in the `conversation`, `compose` and `attachments` contexts.
+
+`attachments.terminal_clipboard = true` uses detected OSC 5522 MIME paste before native clipboard reads. Set `false` to disable this terminal mode. See [Terminal](en-Terminal).
+
+Message editing uses the `edit` context. `edit_message` opens/resumes a saved edit in the conversation; `discard_edit` discards it. `send`, `cancel`, `newline` and the usual input actions work in `edit`. The statusline displays EDIT and the selected message’s edit time.
+
+The conversation action `delete_message` opens deletion review. It is separate
+from the editor action `delete`, which deletes the next character. The review
+uses `overlay` bindings: `up`, `down`, `open` and `cancel`. The footer displays
+DELETE and the effective scope/confirmation keys.
+
+`copy_text` and `copy_link` act on the explicit message selection in the
+`conversation` context (defaults `y` and `Y`). The `attachments.terminal_clipboard`
+switch controls OSC 5522 media paste; it does not disable user-requested OSC 52
+text copying. Native text copying uses the same installed clipboard backend.
+
+`forward_message` (`f`) starts chat completion, `save_message` (`g S`) prepares a
+forward to yourself, and `saved_messages` (`g s`) opens Saved Messages. The
+`forward` context uses `send` (Enter) and `cancel` (Esc/Ctrl-C). Its footer says
+FORWARD and displays the effective bindings. Repeated key-down events cannot
+submit a newly opened forward preview.
+
+Desktop alert policy uses the Lua `notifications` table; see [Notifications](en-Notifications)
+for backends, previews, quiet delivery and grouping. This is separate from the
+`notifications` statusline item.
+
+Poll panel keys use the `poll` context; see [Polls](en-Polls).
+
+Reaction picker keys use the `reactions` context; see [Reactions](en-Reactions).
+
+
+## Reload while running
+
+`:config reload` validates the whole file on a background worker, then replaces
+bindings, aliases, colors, layout, ghost text, icons, notifications and media-paste
+settings together. A missing, unreadable or invalid file leaves the current
+configuration and drafts intact; `:status` retains the last error and config path.
+Use `return {}` to restore defaults. The command reloads the path chosen at startup;
+it does not reread environment variables, credentials or account preferences.
+
+Latency probe changes reach the current Telegram worker without reconnecting.
+Disabling a probe suppresses its old result; one already submitted RPC may finish.
+The existing terminal owner changes MIME-paste mode. An in-progress terminal paste
+is cancelled cleanly; repeat the paste after reloading. Queued alerts are cancelled
+so an old preview policy is not used after changing notification settings.
+
+`reload_config` is the bindable action. The `?` view includes effective shortcuts
+and all commands, and both help and `:status` support j/k and mouse-wheel scrolling.
+
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/ba2a22bcdcdcecb5c7c3a6a1924d747ae7166e1c/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/478ccc7040b94acbd02be916158ca6f837b33765/docs/wiki)
