@@ -5,7 +5,7 @@
 ## Load configuration
 
 Place `config.lua` beside Termgram's `settings.conf`, or set `TERMGRAM_CONFIG` to
-an explicit file path. Use `:config reload` (or `:reload`) to load changes without restarting. Start with [the example](https://github.com/iebb/termgram/blob/478ccc7040b94acbd02be916158ca6f837b33765/examples/config.lua).
+an explicit file path. Use `:config reload` (or `:reload`) to load changes without restarting. Start with [the example](https://github.com/iebb/termgram/blob/32ad70ae8315ed1c89733f5a8d1e8058ef8bb092/examples/config.lua).
 The file returns a Lua table; tables, strings, mathematics and UTF-8 helpers are
 available. Filesystem, process and plugin APIs are deliberately outside this
 configuration interface. Invalid files use defaults at startup; a failed reload
@@ -26,7 +26,7 @@ return {
 ```
 
 Contexts are `global`, `chats`, `conversation`, `compose`, `edit`, `forward`, `poll`, `reactions`, `attachments`, `command`, `input` (login and chat
-filter), `overlay`, `preview`, `pins`, and `search`. A context takes precedence over global bindings. Rebinding
+filter and help search), `help`, `overlay`, `preview`, `pins`, and `search`. A context takes precedence over global bindings. Rebinding
 an existing key replaces that binding. Use `run = "noop"` to remove a binding.
 A chord is a list of individual keys, such as `{ "g", "w" }`; ambiguous prefixes
 are rejected. Chords expire after one second; Escape cancels a pending chord.
@@ -215,11 +215,11 @@ Ctrl-C cancels command entry by default; it still quits in other contexts.
 
 ## Attachment input
 
-`attachments = { auto_attach_paths = false }` keeps ordinary paste as text. Set it to `true` to stage recognized local paths, with explicit send still required. Use `:attach` for explicit file selection. Details and review keys: [Attachments](en-Attachments).
+`attachments.auto_attach_images = true` stages pasted paths only after verifying their image headers. Set it to `false` to keep image paths as text. Other file types remain text unless `attachments.auto_attach_paths = true`; explicit send is still required. Use `:attach` for explicit file selection. Details and review keys: [Attachments](en-Attachments).
 
 `attachments.clipboard_as_photo = true` starts clipboard images as Telegram photos. Set `false` for original files. Rebind `paste_clipboard` in the `conversation`, `compose` and `attachments` contexts.
 
-`attachments.terminal_clipboard = true` uses detected OSC 5522 MIME paste before native clipboard reads. Set `false` to disable this terminal mode. See [Terminal](en-Terminal).
+`attachments.terminal_clipboard = true` enables detected OSC 5522 MIME paste. SSH shortcuts use it to read the terminal host; local shortcuts prefer the native clipboard. Set `false` to disable this terminal mode. See [Terminal](en-Terminal).
 
 Message editing uses the `edit` context. `edit_message` opens/resumes a saved edit in the conversation; `discard_edit` discards it. `send`, `cancel`, `newline` and the usual input actions work in `edit`. The statusline displays EDIT and the selected message’s edit time.
 
@@ -267,4 +267,4 @@ so an old preview policy is not used after changing notification settings.
 and all commands, and both help and `:status` support j/k and mouse-wheel scrolling.
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/478ccc7040b94acbd02be916158ca6f837b33765/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/32ad70ae8315ed1c89733f5a8d1e8058ef8bb092/docs/wiki)

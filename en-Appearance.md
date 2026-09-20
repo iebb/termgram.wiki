@@ -2,6 +2,11 @@
 
 [简体中文](zh-CN-Appearance) · [Guide](en-Home)
 
+Message headers show the full display name and `@username` when Telegram supplies
+a public handle. They wrap on narrow terminals instead of truncating either name.
+The handle is cached with the message; older cached records gain it when their
+history is refreshed. Accounts without a public username keep their display name.
+
 Press `c` on a chat, or in its conversation, to choose its color. Press `C` in the
 chat list to color the current folder. Up/Down selects a named terminal color;
 Enter applies it and Esc cancels. The list marker and selection styling remain
@@ -111,4 +116,4 @@ trailing separator. This is a message/row anchor, not an exact text-character
 position across different wrapping widths.
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/478ccc7040b94acbd02be916158ca6f837b33765/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/32ad70ae8315ed1c89733f5a8d1e8058ef8bb092/docs/wiki)

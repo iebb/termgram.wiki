@@ -179,4 +179,4 @@ Enter 转发，Esc/Ctrl-C 取消；对应可配置 `forward` 上下文中的 `se
 邀请和权限说明见[聊天发现与资料](zh-CN-Chats)。
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/478ccc7040b94acbd02be916158ca6f837b33765/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/32ad70ae8315ed1c89733f5a8d1e8058ef8bb092/docs/wiki)

@@ -2,6 +2,10 @@
 
 [English](en-Appearance) · [指南首页](zh-CN-Home)
 
+消息标题同时显示完整姓名和 Telegram 提供的 `@username`，窄窗口会换行，
+不会截断姓名或用户名。用户名随消息保存在本地缓存中；旧缓存会在历史消息
+刷新后补齐。没有公开用户名的账号只显示姓名。
+
 在聊天列表或聊天内容区按 `c` 设置聊天颜色；在列表按 `C` 设置当前文件夹颜色。
 Up/Down 选择带名称的终端颜色，Enter 应用，Esc 取消。列表选中标记和选中样式不依赖
 颜色本身，因此颜色不是唯一的状态提示。
@@ -91,4 +95,4 @@ Lua 配置后的真实操作键。窄窗口会先隐藏次要组件，消息详�
 这里保留消息/行锚点，不承诺不同折行宽度下的精确文字字符位置。
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/478ccc7040b94acbd02be916158ca6f837b33765/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/32ad70ae8315ed1c89733f5a8d1e8058ef8bb092/docs/wiki)
