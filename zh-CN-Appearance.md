@@ -97,4 +97,4 @@ Lua 配置后的真实操作键。窄窗口会先隐藏次要组件，消息详�
 这里保留消息/行锚点，不承诺不同折行宽度下的精确文字字符位置。
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/f3e5ea2bc142a6e4d6850176a427aa9d29e36036/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/1fa14e968cce7a06ff5e739905315112f618860a/docs/wiki)

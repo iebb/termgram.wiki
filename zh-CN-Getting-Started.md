@@ -23,8 +23,9 @@ curl --proto '=https' --tlsv1.2 -sSfL \
 ```
 
 Homebrew 用户也可以通过仓库内置 tap 安装相同的最新预发布版：
-`brew install iebb/termgram/termgram-pre`（见 [README](https://github.com/iebb/termgram/blob/f3e5ea2bc142a6e4d6850176a427aa9d29e36036/README.md)）。
+`brew install iebb/termgram/termgram-pre`（见 [README](https://github.com/iebb/termgram/blob/1fa14e968cce7a06ff5e739905315112f618860a/README.md)）。
 `termgram-pre` formula 在每次预发布后自动重新生成，与 `termgram` 冲突，因为两者都安装 `tg`。
+macOS 上也可以用 cask 安装同一预发布版：`brew install iebb/termgram/termgram@pre`。
 
 Windows PowerShell：
 
@@ -152,4 +153,4 @@ cargo install --locked --path . --bin tg
 离线与缓存行为见[缓存与同步](zh-CN-Synchronization)。
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/f3e5ea2bc142a6e4d6850176a427aa9d29e36036/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/1fa14e968cce7a06ff5e739905315112f618860a/docs/wiki)

@@ -44,4 +44,4 @@ Folders are created and edited in an official client. Supported messages, links
 and bot buttons are described in [daily workflows](en-UX).
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/f3e5ea2bc142a6e4d6850176a427aa9d29e36036/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/1fa14e968cce7a06ff5e739905315112f618860a/docs/wiki)

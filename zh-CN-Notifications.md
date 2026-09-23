@@ -101,4 +101,4 @@ Termgram 异步读取 Telegram 实际生效的通知偏好。静音聊天保持�
 已经投递的通知由操作系统管理。此界面暂不提供点击通知跳转、通知内回复或替换已投递卡片。
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/f3e5ea2bc142a6e4d6850176a427aa9d29e36036/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/1fa14e968cce7a06ff5e739905315112f618860a/docs/wiki)

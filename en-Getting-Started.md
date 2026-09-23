@@ -27,9 +27,10 @@ curl --proto '=https' --tlsv1.2 -sSfL \
 
 Homebrew users can install the same latest prerelease as
 `brew install iebb/termgram/termgram-pre` from the in-repository tap (see the
-[README](https://github.com/iebb/termgram/blob/f3e5ea2bc142a6e4d6850176a427aa9d29e36036/README.md)); the `termgram-pre` formula is regenerated
+[README](https://github.com/iebb/termgram/blob/1fa14e968cce7a06ff5e739905315112f618860a/README.md)); the `termgram-pre` formula is regenerated
 automatically after each prerelease and conflicts with `termgram` because both
-install `tg`.
+install `tg`. On macOS, `brew install iebb/termgram/termgram@pre` installs the
+same prerelease as a cask instead.
 
 Windows PowerShell:
 
@@ -178,4 +179,4 @@ Use [configuration](en-Configuration) for paths and overrides,
 [synchronization](en-Synchronization) for offline/cache behavior.
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/f3e5ea2bc142a6e4d6850176a427aa9d29e36036/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/1fa14e968cce7a06ff5e739905315112f618860a/docs/wiki)

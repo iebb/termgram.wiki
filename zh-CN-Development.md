@@ -2,7 +2,7 @@
 
 [English](en-Development) · [指南首页](zh-CN-Home)
 
-遵循 [AGENTS.md](https://github.com/iebb/termgram/blob/f3e5ea2bc142a6e4d6850176a427aa9d29e36036/AGENTS.md)：先理解问题、上游实现及调用方，决定设计、完成实现后
+遵循 [AGENTS.md](https://github.com/iebb/termgram/blob/1fa14e968cce7a06ff5e739905315112f618860a/AGENTS.md)：先理解问题、上游实现及调用方，决定设计、完成实现后
 再验证。本地计划与调查输出放在忽略的 `dev-notes/`，用户文档在这里同步维护两种语言。
 使用描述性功能分支与可构建的原子 Conventional Commits；功能拆分为独立 PR，有依赖时明确基底分支。
 
@@ -105,7 +105,7 @@ Grammers 集成。本次保留 Grammers，把所需修改限制在有说明的 S
 
 升级时统一更新所有 Yazi Git revision。优先发行依赖或不可变 Git revision，不能依赖
 机器旁边的本地 checkout。复制源码必须保留许可证，并在
-[vendor/README.md](https://github.com/iebb/termgram/blob/f3e5ea2bc142a6e4d6850176a427aa9d29e36036/vendor/README.md) 记录仓库、版本、原路径与修改。
+[vendor/README.md](https://github.com/iebb/termgram/blob/1fa14e968cce7a06ff5e739905315112f618860a/vendor/README.md) 记录仓库、版本、原路径与修改。
 替换后删除废弃基础设施，避免长期维护两条路径。
 
 ## UX 维护
@@ -114,7 +114,7 @@ Grammers 集成。本次保留 Grammers，把所需修改限制在有说明的 S
 切换视图保留草稿与阅读位置。明确范围：加载窗口不是全量历史，缓存搜索不是服务器搜索，
 加载中不等于没有结果。颜色辅助焦点标记，不单独承担状态含义。
 
-英文与简体中文一起更新。[Wiki 导出流程](https://github.com/iebb/termgram/blob/f3e5ea2bc142a6e4d6850176a427aa9d29e36036/docs/wiki/README.md) 校验页面对应关系和内部链接，
+英文与简体中文一起更新。[Wiki 导出流程](https://github.com/iebb/termgram/blob/1fa14e968cce7a06ff5e739905315112f618860a/docs/wiki/README.md) 校验页面对应关系和内部链接，
 再将源目录映射为 GitHub Wiki 文件名，无需引入文档框架。
 
 底栏借鉴 Yazi 的有序状态组件与 Codex 的有限组件列表，没有复制代码。
@@ -127,4 +127,4 @@ Grammers 集成。本次保留 Grammers，把所需修改限制在有说明的 S
 点击优先级与宽度变化后的消息可见性。
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/f3e5ea2bc142a6e4d6850176a427aa9d29e36036/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/1fa14e968cce7a06ff5e739905315112f618860a/docs/wiki)

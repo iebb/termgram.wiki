@@ -34,11 +34,11 @@ TERMGRAM_TMUX_PASSTHROUGH=1 tg
 读取该选项时，Telegram 凭据 `.env` 尚未加载。
 
 正常退出、初始化失败和 panic hook 都会恢复终端模式。文本与图形清理由单一所有者协调。
-上游版本、许可证与局部修改记录在 [vendor 说明](https://github.com/iebb/termgram/blob/f3e5ea2bc142a6e4d6850176a427aa9d29e36036/vendor/README.md)。
+上游版本、许可证与局部修改记录在 [vendor 说明](https://github.com/iebb/termgram/blob/1fa14e968cce7a06ff5e739905315112f618860a/vendor/README.md)。
 
 ## 剪贴板
 
 Cmd-V（终端转发时）、Ctrl-V、Alt-V、Ctrl-Alt-V 和 `:paste` 在本机由 arboard 在后台读取系统剪贴板，SSH 环境检测到 OSC 5522 时则请求终端所在主机的剪贴板。MIME 粘贴复用 Yazi 解析器与格式化器，用请求 ID 区分操作并限制传输体积；终端所有者负责开启和恢复协商后的模式。可用 `attachments.terminal_clipboard = false` 关闭，普通文字粘贴仍可用。平台、体积限制与 WSL/SSH 行为见[附件](zh-CN-Attachments)。
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/f3e5ea2bc142a6e4d6850176a427aa9d29e36036/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/1fa14e968cce7a06ff5e739905315112f618860a/docs/wiki)
