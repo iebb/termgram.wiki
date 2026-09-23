@@ -138,4 +138,4 @@ Enter 下载行为选择 **Keep in cache**，`O` 仍表示明确的“显示文�
 本地文件使用 `:attach` 加入草稿，检查后再发送。
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/32ad70ae8315ed1c89733f5a8d1e8058ef8bb092/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/839ccca4a6fee629999740e2e2c34d4c9bae9099/docs/wiki)

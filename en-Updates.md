@@ -43,7 +43,10 @@ builds receive application API credentials from the `TELEGRAM_API_ID` and
 `TELEGRAM_API_HASH` Actions secrets; PR builds do not receive them.
 
 Every successful default-branch commit is published as `0.1.Z`, where `Z` is its
-first-parent height. Ordinary commits produce prereleases. A subject beginning
+first-parent height. Ordinary commits produce prereleases. Package-metadata
+commits (subjects beginning with `chore(release):`) are not published; they only
+retarget the in-repository Homebrew and Scoop files at the latest stable release
+and the latest prerelease. A subject beginning
 with `release:` produces a stable release; for example:
 
 ```sh
@@ -63,4 +66,4 @@ session files are never supplied to CI. This project is unofficial and is not
 affiliated with Telegram.
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/32ad70ae8315ed1c89733f5a8d1e8058ef8bb092/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/839ccca4a6fee629999740e2e2c34d4c9bae9099/docs/wiki)

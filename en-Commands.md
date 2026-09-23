@@ -93,4 +93,4 @@ current settings. `:status` shows the config path, revision, last error, active
 notification policy, media-paste capability and build identity. See [configuration](en-Configuration).
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/32ad70ae8315ed1c89733f5a8d1e8058ef8bb092/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/839ccca4a6fee629999740e2e2c34d4c9bae9099/docs/wiki)

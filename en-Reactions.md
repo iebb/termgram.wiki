@@ -49,4 +49,4 @@ The entry action is `reactions` in `conversation`; picker keys use the
 `down`, `page_up`, `page_down`, `home`, `end`, and `cancel`.
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/32ad70ae8315ed1c89733f5a8d1e8058ef8bb092/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/839ccca4a6fee629999740e2e2c34d4c9bae9099/docs/wiki)

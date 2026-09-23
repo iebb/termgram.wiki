@@ -63,6 +63,10 @@ PageDown，会加载后续历史，不会跳过中间消息。还有后续页时
 当前 Telegram 账号上次打开的聊天，重启后也有效。目标不可用时选择列表中高亮的聊天，
 空列表会提示等待同步。空白输入框显示可配置的 ghost text，不再常驻另一行重复发送按键。
 Enter 发送，Shift-Enter 或 Ctrl-J 换行，机器人命令也在这里输入，包括开头的 `/`。
+在草稿开头输入 `/`，或在空白后输入 `@`，会弹出候选框列出聊天的机器人命令和成员；
+Tab 与方向键循环候选，Enter 接受高亮项，Esc 关闭弹窗。
+Ctrl-T 打开[贴纸面板](zh-CN-Stickers)，可选最近使用、收藏和已安装贴纸包；
+发送贴纸保留草稿文字并遵循当前回复。
 每个聊天保留独立的本地草稿，包含正文、回复对象和光标位置。Esc、切换账号和正常重启都会
 保留草稿。草稿使用 Telegram 用户身份隔离；复用本地账号槽位不会显示另一个账号的草稿。
 后台以 400 毫秒窗口合并编辑，正常退出时写完最后一批。强制终止或断电可能丢失尚未提交的编辑。
@@ -179,4 +183,4 @@ Enter 转发，Esc/Ctrl-C 取消；对应可配置 `forward` 上下文中的 `se
 邀请和权限说明见[聊天发现与资料](zh-CN-Chats)。
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/32ad70ae8315ed1c89733f5a8d1e8058ef8bb092/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/839ccca4a6fee629999740e2e2c34d4c9bae9099/docs/wiki)

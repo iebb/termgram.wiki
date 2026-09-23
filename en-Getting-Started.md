@@ -14,7 +14,8 @@ curl --proto '=https' --tlsv1.2 -sSfL \
   https://github.com/iebb/termgram/releases/latest/download/install.sh | bash
 ```
 
-The default destination is `~/.local/bin`. To inspect the installer before
+The default destination is `~/.local/bin`, and the installed command is `tg`.
+To inspect the installer before
 running it, save the same URL to a file, read it, then run `bash install.sh`.
 For a prerelease or another destination:
 
@@ -23,6 +24,12 @@ curl --proto '=https' --tlsv1.2 -sSfL \
   https://github.com/iebb/termgram/releases/latest/download/install.sh \
   | CHANNEL=prerelease INSTALL_DIR="$HOME/bin" bash
 ```
+
+Homebrew users can install the same latest prerelease as
+`brew install iebb/termgram/termgram@pre` from the in-repository tap (see the
+[README](https://github.com/iebb/termgram/blob/839ccca4a6fee629999740e2e2c34d4c9bae9099/README.md)); the `termgram@pre` formula is regenerated
+automatically after each prerelease and conflicts with `termgram` because both
+install `tg`.
 
 Windows PowerShell:
 
@@ -33,7 +40,8 @@ $installer = Invoke-RestMethod 'https://github.com/iebb/termgram/releases/latest
 & ([scriptblock]::Create([string]$installer)) -Channel prerelease -BinDir "$HOME\bin"
 ```
 
-The Windows default is `%LOCALAPPDATA%\Programs\Termgram\bin`. Inspect `$installer`
+The Windows default is `%LOCALAPPDATA%\Programs\Termgram\bin`, and the installed
+command is `tg` (`tg.exe`). Inspect `$installer`
 first if desired. Installers verify the release's `SHA256SUMS`, select the native
 architecture, and print the destination to add to PATH when needed. They do not
 request elevation or edit PATH. Release selection and updates are described in
@@ -170,4 +178,4 @@ Use [configuration](en-Configuration) for paths and overrides,
 [synchronization](en-Synchronization) for offline/cache behavior.
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/32ad70ae8315ed1c89733f5a8d1e8058ef8bb092/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/839ccca4a6fee629999740e2e2c34d4c9bae9099/docs/wiki)

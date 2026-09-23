@@ -13,4 +13,4 @@ Documentation follows its source revision. Open PR features may not be available
 in the latest release. 文档对应其来源版本，尚未合并的 PR 功能不一定已包含在最新发行版中。
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/32ad70ae8315ed1c89733f5a8d1e8058ef8bb092/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/839ccca4a6fee629999740e2e2c34d4c9bae9099/docs/wiki)

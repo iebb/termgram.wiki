@@ -84,7 +84,12 @@ current conversation, or restores the last chat for this Telegram account after
 restart. If it is unavailable, the highlighted chat is used; an empty list shows
 a synchronization hint. The composer shows a configurable ghost hint when empty,
 without a second permanent row repeating the send key. Enter sends; Shift-Enter
-or Ctrl-J inserts a newline. Bot commands are typed here, including their `/`.
+or Ctrl-J inserts a newline. Bot commands are typed here, including their `/`;
+typing `/` at the start of a draft or `@` after whitespace opens a suggestion
+popup listing the chat's bot commands and members. Tab and the arrow keys cycle
+candidates, Enter accepts the highlighted row, and Esc dismisses the popup.
+Ctrl-T opens the [sticker panel](en-Stickers) for Recent, Favorites and
+installed sets; sending a sticker keeps the draft text and honors the reply.
 Each chat has its own local draft, including its text, reply target and cursor.
 Esc, account switches and normal restarts preserve it. Drafts are keyed by the
 Telegram user identity, so reusing a local account slot does not expose another
@@ -242,4 +247,4 @@ Use `:info` to inspect the chat's identity and write restrictions. See
 [Chat discovery and details](en-Chats) for invitations and permissions.
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/32ad70ae8315ed1c89733f5a8d1e8058ef8bb092/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/839ccca4a6fee629999740e2e2c34d4c9bae9099/docs/wiki)

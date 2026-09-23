@@ -18,6 +18,7 @@ time. Cached messages are available while it reconnects.
 | Pin chats or messages, browse pins | [Pins](en-Pins) |
 | Read polls and quizzes, vote or retract a vote | [Polls](en-Polls) |
 | Add, remove and read message reactions | [Reactions](en-Reactions) |
+| Send stickers from Recent, Favorites or installed sets | [Stickers](en-Stickers) |
 | Search local or cloud history with filters | [Message search](en-Search) |
 | Desktop alerts, chat mute and unread mentions | [Notification settings](en-Notifications) |
 | Color a chat or folder | [Appearance](en-Appearance) |
@@ -32,15 +33,15 @@ with `tg --version`. The app's `?` help reflects your actual Lua bindings.
 Documentation is available in English and Simplified Chinese; the interface
 currently uses English text, with configurable composer ghost text.
 
-Broadcast channels, secret chats, calls, stories, sticker/GIF pickers,
+Broadcast channels, secret chats, calls, stories, GIF pickers,
 server-wide message search, contact management, creating groups and group
 administration are outside this revision’s scope. Forum-topic navigation, cloud
 drafts, simultaneous account connections, durable send queues, albums, scheduled
 or silent sending and typing indicators are also not implemented.
-Message editing, deletion, copying, forwarding and Saved Messages are supported;
-see [daily workflows](en-UX).
+Message editing, deletion, copying, forwarding, [stickers](en-Stickers) and
+Saved Messages are supported; see [daily workflows](en-UX).
 Folders are created and edited in an official client. Supported messages, links
 and bot buttons are described in [daily workflows](en-UX).
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/32ad70ae8315ed1c89733f5a8d1e8058ef8bb092/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/839ccca4a6fee629999740e2e2c34d4c9bae9099/docs/wiki)

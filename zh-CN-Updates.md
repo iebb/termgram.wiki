@@ -35,7 +35,9 @@ macOS Intel/Apple silicon、Windows x64/ARM64。默认分支构建从 Actions �
 `TELEGRAM_API_ID`、`TELEGRAM_API_HASH` secrets 获取应用凭据，PR 构建不会获取它们。
 
 每个成功的默认分支提交发布为 `0.1.Z`，`Z` 是 first-parent 提交高度。
-普通提交为预发布版，标题以 `release:` 开头则发布稳定版，例如：
+普通提交为预发布版；包元数据提交（标题以 `chore(release):` 开头）不会发布，
+它们只把仓库内的 Homebrew 和 Scoop 文件指向最新的稳定版与预发布版。
+标题以 `release:` 开头则发布稳定版，例如：
 
 ```sh
 git commit --allow-empty -m "release: stable"
@@ -51,4 +53,4 @@ Windows x64；其他架构使用明确后缀。
 用户手机号、验证码、密码、会话文件不进入 CI。Termgram 是非官方项目，与 Telegram 无隶属关系。
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/32ad70ae8315ed1c89733f5a8d1e8058ef8bb092/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/839ccca4a6fee629999740e2e2c34d4c9bae9099/docs/wiki)

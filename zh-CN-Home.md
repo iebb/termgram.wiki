@@ -17,6 +17,7 @@ Termgram 使用 Telegram 的 MTProto 用户 API，访问已有私聊和群组。
 | 置顶聊天或消息、浏览置顶 | [置顶](zh-CN-Pins) |
 | 阅读投票与测验、投票或撤回 | [投票](zh-CN-Polls) |
 | 添加、移除和阅读消息回应 | [回应](zh-CN-Reactions) |
+| 从最近使用、收藏或已安装贴纸包发送贴纸 | [贴纸](zh-CN-Stickers) |
 | 搜索本地或云端历史并筛选 | [消息搜索](zh-CN-Search) |
 | 桌面提醒、聊天静音与未读提及 | [通知设置](zh-CN-Notifications) |
 | 设置聊天和文件夹颜色 | [外观](zh-CN-Appearance) |
@@ -29,12 +30,12 @@ Termgram 使用 Telegram 的 MTProto 用户 API，访问已有私聊和群组。
 文档描述的是其来源版本；用 `tg --version` 查看已安装版本。程序里的 `?` 帮助会显示
 实际生效的 Lua 绑定。文档提供英文和简体中文；当前界面使用英文，输入框占位提示可自定义。
 
-当前范围不包含广播频道、秘密聊天、通话、故事、贴纸/GIF 选择器、全服务器消息搜索、
+当前范围不包含广播频道、秘密聊天、通话、故事、GIF 选择器、全服务器消息搜索、
 联系人管理、新建群组和群管理。也未实现话题导航、云草稿、多个账号同时在线、持久发送队列、
 相册、定时/静默发送及 typing 状态。
-已支持编辑、删除、复制、转发和 Saved Messages，见[日常操作](zh-CN-UX)。
+已支持编辑、删除、复制、转发、[贴纸](zh-CN-Stickers) 和 Saved Messages，见[日常操作](zh-CN-UX)。
 文件夹在官方客户端创建与编辑。
 支持的链接和机器人按钮见[日常操作](zh-CN-UX)。
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/32ad70ae8315ed1c89733f5a8d1e8058ef8bb092/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/839ccca4a6fee629999740e2e2c34d4c9bae9099/docs/wiki)
