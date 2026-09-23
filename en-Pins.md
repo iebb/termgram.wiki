@@ -49,4 +49,4 @@ Protocol references: [Telegram message pins](https://core.telegram.org/api/pin),
 Desktop behavior reference: [pin message dialogs](https://github.com/telegramdesktop/tdesktop/blob/4d4da471fbee771c10e173a83c003ba1728989f1/Telegram/SourceFiles/boxes/pin_messages_box.cpp).
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/1fa14e968cce7a06ff5e739905315112f618860a/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/a02d6d17fa70c8489bd893ecf328364c7b0e2f14/docs/wiki)

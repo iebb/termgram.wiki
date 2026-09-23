@@ -44,4 +44,4 @@
 是不同的状态。命令补全见[冒号命令](zh-CN-Commands)，导航方式见[快捷键](zh-CN-Keybindings)。
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/1fa14e968cce7a06ff5e739905315112f618860a/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/a02d6d17fa70c8489bd893ecf328364c7b0e2f14/docs/wiki)

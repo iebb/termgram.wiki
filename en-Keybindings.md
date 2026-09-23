@@ -91,7 +91,7 @@ pane or overlay, so ordinary letters in an editor remain text.
 | Search | Tab / Ctrl-F | Change scope / edit query |
 | Search | Ctrl-N / Ctrl-P | Next / previous result page |
 | Search | Up/Down, PageUp/PageDown | Select result / move ten results |
-| Conversation | e | Edit selected message or resume local edit |
+| Conversation | e | Edit selected message, resuming its saved local edit |
 | Conversation | d | Review deletion for the selected delivered message |
 | Conversation | y / Y | Copy message text or caption / copy Telegram message link |
 | Conversation | f / g S | Choose a forward destination / prepare a forward to Saved Messages |
@@ -123,4 +123,4 @@ Composer Ctrl-O opens attachment review. Its a/p/d/o/O/i keys add, choose photo 
 Cmd-V / Ctrl-V / Alt-V / Ctrl-Alt-V paste native clipboard files, images or text in the conversation, composer and attachment review. `:paste` is the command equivalent; no paste sends automatically.
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/1fa14e968cce7a06ff5e739905315112f618860a/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/a02d6d17fa70c8489bd893ecf328364c7b0e2f14/docs/wiki)

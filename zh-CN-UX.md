@@ -88,7 +88,8 @@ Ctrl-T 打开[贴纸面板](zh-CN-Stickers)，可选最近使用、收藏和已�
 聊天权限最终以服务器返回为准。
 
 编辑框显示聊天与消息编号，底栏显示 EDIT 和当前快捷键。Enter 保存，Shift-Enter 或
-Ctrl-J 换行。Esc/Ctrl-C 关闭并保留编辑，`e` 或 `:edit` 继续当前聊天保存的编辑。
+Ctrl-J 换行。Esc/Ctrl-C 关闭并保留编辑；选中该消息按 `e` 或 `:edit` 继续这份编辑，
+选中其他消息按 `e` 则编辑所选消息——未改动的保留编辑会被替换，已修改的会保留并提示。
 编辑框中 Ctrl-D，或 `:edit-discard`，丢弃这份本地编辑。每个聊天保存一份编辑，
 与普通草稿、回复对象和附件分开；采用本地草稿的保存机制，正常重启或切换账号后保留。
 
@@ -183,4 +184,4 @@ Enter 转发，Esc/Ctrl-C 取消；对应可配置 `forward` 上下文中的 `se
 邀请和权限说明见[聊天发现与资料](zh-CN-Chats)。
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/1fa14e968cce7a06ff5e739905315112f618860a/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/a02d6d17fa70c8489bd893ecf328364c7b0e2f14/docs/wiki)

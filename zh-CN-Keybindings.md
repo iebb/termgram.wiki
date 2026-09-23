@@ -87,7 +87,7 @@
 | 搜索 | Tab / Ctrl-F | 更改范围 / 编辑查询 |
 | 搜索 | Ctrl-N / Ctrl-P | 下一页 / 上一页结果 |
 | 搜索 | Up/Down、PageUp/PageDown | 选择结果 / 移动十个结果 |
-| 会话 | e | 编辑所选消息或继续本地编辑 |
+| 会话 | e | 编辑所选消息，或继续该消息保存的编辑 |
 | 会话 | d | 检查所选已送达消息的删除范围 |
 | 会话 | y / Y | 复制正文或说明 / 复制 Telegram 消息链接 |
 | 会话 | f / g S | 选择转发目标 / 准备转发到 Saved Messages |
@@ -120,4 +120,4 @@ Lua 解析之后不再有另一套硬编码按键兜底。
 会话、输入框和附件列表中的 Cmd-V / Ctrl-V / Alt-V / Ctrl-Alt-V 粘贴原生剪贴板的文件、图片或文字；也可用 `:paste`，不会自动发送。
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/1fa14e968cce7a06ff5e739905315112f618860a/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/a02d6d17fa70c8489bd893ecf328364c7b0e2f14/docs/wiki)

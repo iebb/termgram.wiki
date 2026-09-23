@@ -5,7 +5,7 @@
 ## 加载配置
 
 把 `config.lua` 放在 `settings.conf` 旁，或用 `TERMGRAM_CONFIG` 指定路径。
-使用 `:config reload`（或 `:reload`）即可加载修改，无需重启，可以从[配置示例](https://github.com/iebb/termgram/blob/1fa14e968cce7a06ff5e739905315112f618860a/examples/config.lua)开始。配置返回一个 Lua table，
+使用 `:config reload`（或 `:reload`）即可加载修改，无需重启，可以从[配置示例](https://github.com/iebb/termgram/blob/a02d6d17fa70c8489bd893ecf328364c7b0e2f14/examples/config.lua)开始。配置返回一个 Lua table，
 支持 table、字符串、数学和 UTF-8 辅助函数，不提供文件系统、进程或插件接口。
 启动时配置错误会显示提示并使用默认值；运行中重载失败则保留已经生效的设置。
 
@@ -195,7 +195,7 @@ Lua 源码限制 64 KiB、VM 内存 8 MiB、约一百万条指令。未知字段
 
 `attachments.terminal_clipboard = true` 在检测到支持时开启 OSC 5522 MIME 粘贴。SSH 快捷键用它读取终端所在主机的剪贴板，本机快捷键优先读系统剪贴板。设为 `false` 关闭此终端模式，使用原生剪贴板。见[终端](zh-CN-Terminal)。
 
-消息编辑使用 `edit` 上下文。会话中的 `edit_message` 打开/继续本地编辑，`discard_edit` 丢弃编辑；`edit` 中支持 `send`、`cancel`、`newline` 和常规输入动作。底栏显示 EDIT，所选消息的编辑时间也显示在底栏。
+消息编辑使用 `edit` 上下文。会话中的 `edit_message` 编辑所选消息，或继续该消息保存的本地编辑，`discard_edit` 丢弃编辑；`edit` 中支持 `send`、`cancel`、`newline` 和常规输入动作。底栏显示 EDIT，所选消息的编辑时间也显示在底栏。
 
 会话动作 `delete_message` 打开删除确认；它与编辑器中删除下一个字符的 `delete`
 不同。确认框使用 `overlay` 上下文中的 `up`、`down`、`open` 和 `cancel`；
@@ -235,4 +235,4 @@ RPC 可以完成。MIME 粘贴模式由现有终端 owner 更改；正在进行�
 j/k 和鼠标滚轮滚动。
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/1fa14e968cce7a06ff5e739905315112f618860a/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/a02d6d17fa70c8489bd893ecf328364c7b0e2f14/docs/wiki)

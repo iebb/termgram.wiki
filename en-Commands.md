@@ -39,7 +39,7 @@ to disk. Multiline paste cannot execute a series of commands.
 | `unread` | Open the first incoming message after the chat's saved read boundary |
 | `read` | Explicitly mark the entire captured chat read and clear its unread reminder |
 | `mark-unread` | Set Telegram's unread reminder without rewinding message receipts |
-| `edit` | Edit the selected delivered message or resume this chat’s saved edit |
+| `edit` | Edit the selected delivered message, resuming the saved edit kept for it |
 | `edit-discard` | Discard this chat’s local edit, preserving the ordinary draft |
 | `delete` | Review the selected message and explicitly choose its deletion scope |
 | `copy [text, link]` | Copy the selected message’s text/caption (default) or its Telegram message link |
@@ -93,4 +93,4 @@ current settings. `:status` shows the config path, revision, last error, active
 notification policy, media-paste capability and build identity. See [configuration](en-Configuration).
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/1fa14e968cce7a06ff5e739905315112f618860a/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/a02d6d17fa70c8489bd893ecf328364c7b0e2f14/docs/wiki)

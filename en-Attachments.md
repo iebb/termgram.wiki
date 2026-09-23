@@ -171,4 +171,4 @@ remain retryable through `o` or Enter after selection. Ctrl-L redraws; terminal 
 are in [Terminal](en-Terminal). Use `:attach` to prepare local files before sending.
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/1fa14e968cce7a06ff5e739905315112f618860a/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/a02d6d17fa70c8489bd893ecf328364c7b0e2f14/docs/wiki)

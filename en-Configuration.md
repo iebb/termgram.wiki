@@ -5,7 +5,7 @@
 ## Load configuration
 
 Place `config.lua` beside Termgram's `settings.conf`, or set `TERMGRAM_CONFIG` to
-an explicit file path. Use `:config reload` (or `:reload`) to load changes without restarting. Start with [the example](https://github.com/iebb/termgram/blob/1fa14e968cce7a06ff5e739905315112f618860a/examples/config.lua).
+an explicit file path. Use `:config reload` (or `:reload`) to load changes without restarting. Start with [the example](https://github.com/iebb/termgram/blob/a02d6d17fa70c8489bd893ecf328364c7b0e2f14/examples/config.lua).
 The file returns a Lua table; tables, strings, mathematics and UTF-8 helpers are
 available. Filesystem, process and plugin APIs are deliberately outside this
 configuration interface. Invalid files use defaults at startup; a failed reload
@@ -222,7 +222,7 @@ Ctrl-C cancels command entry by default; it still quits in other contexts.
 
 `attachments.terminal_clipboard = true` enables detected OSC 5522 MIME paste. SSH shortcuts use it to read the terminal host; local shortcuts prefer the native clipboard. Set `false` to disable this terminal mode. See [Terminal](en-Terminal).
 
-Message editing uses the `edit` context. `edit_message` opens/resumes a saved edit in the conversation; `discard_edit` discards it. `send`, `cancel`, `newline` and the usual input actions work in `edit`. The statusline displays EDIT and the selected message’s edit time.
+Message editing uses the `edit` context. `edit_message` edits the selected message or resumes the saved edit kept for it; `discard_edit` discards it. `send`, `cancel`, `newline` and the usual input actions work in `edit`. The statusline displays EDIT and the selected message’s edit time.
 
 The conversation action `delete_message` opens deletion review. It is separate
 from the editor action `delete`, which deletes the next character. The review
@@ -270,4 +270,4 @@ so an old preview policy is not used after changing notification settings.
 and all commands, and both help and `:status` support j/k and mouse-wheel scrolling.
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/1fa14e968cce7a06ff5e739905315112f618860a/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/a02d6d17fa70c8489bd893ecf328364c7b0e2f14/docs/wiki)
