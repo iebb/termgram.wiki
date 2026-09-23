@@ -5,7 +5,7 @@
 ## Load configuration
 
 Place `config.lua` beside Termgram's `settings.conf`, or set `TERMGRAM_CONFIG` to
-an explicit file path. Use `:config reload` (or `:reload`) to load changes without restarting. Start with [the example](https://github.com/iebb/termgram/blob/839ccca4a6fee629999740e2e2c34d4c9bae9099/examples/config.lua).
+an explicit file path. Use `:config reload` (or `:reload`) to load changes without restarting. Start with [the example](https://github.com/iebb/termgram/blob/f3e5ea2bc142a6e4d6850176a427aa9d29e36036/examples/config.lua).
 The file returns a Lua table; tables, strings, mathematics and UTF-8 helpers are
 available. Filesystem, process and plugin APIs are deliberately outside this
 configuration interface. Invalid files use defaults at startup; a failed reload
@@ -270,4 +270,4 @@ so an old preview policy is not used after changing notification settings.
 and all commands, and both help and `:status` support j/k and mouse-wheel scrolling.
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/839ccca4a6fee629999740e2e2c34d4c9bae9099/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/f3e5ea2bc142a6e4d6850176a427aa9d29e36036/docs/wiki)

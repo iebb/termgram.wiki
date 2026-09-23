@@ -120,4 +120,4 @@ Lua 解析之后不再有另一套硬编码按键兜底。
 会话、输入框和附件列表中的 Cmd-V / Ctrl-V / Alt-V / Ctrl-Alt-V 粘贴原生剪贴板的文件、图片或文字；也可用 `:paste`，不会自动发送。
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/839ccca4a6fee629999740e2e2c34d4c9bae9099/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/f3e5ea2bc142a6e4d6850176a427aa9d29e36036/docs/wiki)

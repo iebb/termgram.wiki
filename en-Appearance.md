@@ -119,4 +119,4 @@ trailing separator. This is a message/row anchor, not an exact text-character
 position across different wrapping widths.
 
 ---
-[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/839ccca4a6fee629999740e2e2c34d4c9bae9099/docs/wiki)
+[Documentation source / 文档来源](https://github.com/iebb/termgram/tree/f3e5ea2bc142a6e4d6850176a427aa9d29e36036/docs/wiki)
